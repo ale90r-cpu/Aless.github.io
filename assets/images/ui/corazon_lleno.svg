@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140">
+  <defs>
+    <filter id="hShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#142238" flood-opacity="0.3"/>
+    </filter>
+    <linearGradient id="heartRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff5a67"/>
+      <stop offset="100%" stop-color="#d62839"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#hShadow)">
+    <!-- White Paper Die-Cut Sticker Border -->
+    <path d="M70,114 C44,94 20,76 20,50 C20,31 35,18 52,18 C61,18 67,23 70,30 C73,23 79,18 88,18 C105,18 120,31 120,50 C120,76 96,94 70,114 Z"
+          fill="#ffffff" stroke="#ffffff" stroke-width="18" stroke-linejoin="round"/>
+    <!-- Thick Black Outline + Red Fill -->
+    <path d="M70,114 C44,94 20,76 20,50 C20,31 35,18 52,18 C61,18 67,23 70,30 C73,23 79,18 88,18 C105,18 120,31 120,50 C120,76 96,94 70,114 Z"
+          fill="url(#heartRed)" stroke="#182230" stroke-width="7" stroke-linejoin="round"/>
+    <!-- Glossy Cartoon Highlight -->
+    <ellipse cx="46" cy="42" rx="11" ry="7" transform="rotate(-32 46 42)" fill="#ffffff" opacity="0.65"/>
+  </g>
+</svg>

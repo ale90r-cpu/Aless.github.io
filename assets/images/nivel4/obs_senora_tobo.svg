@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400">
+  <defs>
+    <filter id="stickerSenora" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="expanded"/>
+      <feFlood flood-color="#ffffff" result="white"/>
+      <feComposite in="white" in2="expanded" operator="in" result="whiteBorder"/>
+      <feDropShadow in="whiteBorder" dx="0" dy="6" stdDeviation="4" flood-color="#142238" flood-opacity="0.28" result="shadowedBorder"/>
+      <feMerge>
+        <feMergeNode in="shadowedBorder"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Full-body Paper Mario Woman inspired by señora del agua.png holding a splashing blue water bucket! -->
+  <g filter="url(#stickerSenora)">
+    <!-- Water Splash flying to the LEFT from the bucket! -->
+    <path d="M98,178 C66,158 34,166 26,188 C44,186 58,194 42,212 C62,214 82,202 104,200 Z"
+          fill="#69ccf5" stroke="#182230" stroke-width="5.5" stroke-linejoin="round"/>
+    <circle cx="38" cy="146" r="10" fill="#8ce0ff" stroke="#182230" stroke-width="4"/>
+    <circle cx="22" cy="214" r="8"  fill="#8ce0ff" stroke="#182230" stroke-width="4"/>
+
+    <!-- Back Leg & Sneaker -->
+    <path d="M225,275 L245,350 L212,350 L195,280 Z" fill="#5e6b47" stroke="#182230" stroke-width="6" stroke-linejoin="round"/>
+    <ellipse cx="224" cy="356" rx="28" ry="14" fill="#ffffff" stroke="#182230" stroke-width="6"/>
+    <path d="M200,360 L248,360" stroke="#e63946" stroke-width="5"/>
+
+    <!-- Front Leg & Sneaker (Camo Pants!) -->
+    <path d="M168,275 L155,352 L192,352 L202,275 Z" fill="#6f7d54" stroke="#182230" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Camo spots on pants -->
+    <ellipse cx="176" cy="306" rx="11" ry="7" fill="#3d472e"/>
+    <ellipse cx="186" cy="332" rx="9" ry="6" fill="#9ea67c"/>
+    <ellipse cx="222" cy="316" rx="9" ry="6" fill="#3d472e"/>
+    <ellipse cx="168" cy="356" rx="30" ry="14" fill="#ffffff" stroke="#182230" stroke-width="6"/>
+    <path d="M142,360 L194,360" stroke="#e63946" stroke-width="5"/>
+
+    <!-- Torso: Bright Red T-Shirt (matching reference!) -->
+    <path d="M155,152 C145,180 146,245 154,282 L248,282 C256,245 256,180 245,152 Z"
+          fill="#d62828" stroke="#182230" stroke-width="6.5" stroke-linejoin="round"/>
+    <!-- White collar peek & yellow/blue badge emblem on chest -->
+    <path d="M180,152 Q200,168 220,152" fill="none" stroke="#ffffff" stroke-width="5"/>
+    <circle cx="195" cy="204" r="18" fill="#1e88e5" stroke="#182230" stroke-width="3.5"/>
+    <path d="M184,206 Q195,196 206,206" fill="none" stroke="#ffd43b" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Back Arm holding Bucket Handle -->
+    <path d="M158,170 C130,175 118,195 128,215" fill="none" stroke="#b0734f" stroke-width="24" stroke-linecap="round"/>
+    <path d="M158,170 C130,175 118,195 128,215" fill="none" stroke="#182230" stroke-width="32" stroke-linecap="round" opacity="0"/>
+    <path d="M158,162 C132,166 116,188 122,208 C126,220 144,218 148,205 C150,196 156,188 166,185 Z"
+          fill="#b87852" stroke="#182230" stroke-width="5.5" stroke-linejoin="round"/>
+
+    <!-- Big Blue Plastic Water Bucket (Tobo de Agua!) tilted pouring left -->
+    <g transform="translate(115, 206) rotate(-26)">
+      <!-- Water inside top -->
+      <ellipse cx="0" cy="-34" rx="40" ry="12" fill="#4cc3ff" stroke="#182230" stroke-width="5"/>
+      <!-- Bucket body -->
+      <polygon points="-40,-34 -30,36 30,36 40,-34" fill="#1e88e5" stroke="#182230" stroke-width="6" stroke-linejoin="round"/>
+      <!-- Bucket rim -->
+      <ellipse cx="0" cy="-34" rx="44" ry="12" fill="none" stroke="#182230" stroke-width="6"/>
+      <path d="M-38,-30 Q0,-20 38,-30" fill="none" stroke="#69ccf5" stroke-width="5"/>
+      <!-- Highlight stripe -->
+      <polygon points="-24,-18 -18,24 -10,24 -14,-18" fill="#64b5f6" opacity="0.65"/>
+    </g>
+
+    <!-- Front Arm holding side of bucket -->
+    <path d="M236,166 C256,190 245,222 212,232 L152,236 C138,236 138,216 154,215 L208,210 C222,206 226,192 218,178 Z"
+          fill="#c4835c" stroke="#182230" stroke-width="6" stroke-linejoin="round"/>
+    <!-- Red Short Sleeve -->
+    <path d="M222,155 L254,174 L236,204 L212,188 Z" fill="#d62828" stroke="#182230" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Head (matching reference: dark hair pulled back in bun, warm smile!) -->
+    <!-- Back hair bun -->
+    <circle cx="242" cy="94" r="24" fill="#2b2626" stroke="#182230" stroke-width="6"/>
+    <!-- Face -->
+    <ellipse cx="198" cy="108" rx="44" ry="48" fill="#c4835c" stroke="#182230" stroke-width="6.5"/>
+    <!-- Hairline pulled back -->
+    <path d="M158,92 C164,58 214,50 238,76 C244,90 240,108 232,116 C224,96 206,78 182,78 C170,78 162,86 158,92 Z"
+          fill="#2b2626" stroke="#182230" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- Expressive Paper Mario Eyes -->
+    <ellipse cx="178" cy="104" rx="5.5" ry="9.5" fill="#182230"/>
+    <ellipse cx="204" cy="104" rx="5.5" ry="9.5" fill="#182230"/>
+    <circle cx="176" cy="100" r="2.2" fill="#ffffff"/>
+    <circle cx="202" cy="100" r="2.2" fill="#ffffff"/>
+    <!-- Big Cheerful Smile -->
+    <path d="M174,126 Q191,142 209,126 Z" fill="#ffffff" stroke="#182230" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Rosy cheeks -->
+    <ellipse cx="166" cy="120" rx="7" ry="4" fill="#e63946" opacity="0.32"/>
+    <ellipse cx="216" cy="120" rx="7" ry="4" fill="#e63946" opacity="0.32"/>
+  </g>
+</svg>

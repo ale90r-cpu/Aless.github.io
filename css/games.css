@@ -1,0 +1,2054 @@
+/* ==========================================================================
+   ESTILOS DE PANTALLAS PRINCIPALES (INICIO, MAPA, CARTA FINAL) Y MINIJUEGOS
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. PANTALLA DE INICIO — LA CARTA CON CLAVE
+   -------------------------------------------------------------------------- */
+
+.intro-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(28px + var(--safe-top)) 20px calc(26px + var(--safe-bottom));
+  background: url('../assets/images/inicio/fondo_inicio.jpg') center center / cover no-repeat;
+}
+
+/* Destellos vivos sobre la guirnalda superior e iluminación mágica */
+.intro-garland-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.garland-bulb-glow {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 150, 0.95) 0%, rgba(255, 196, 54, 0) 72%);
+  transform: translate(-50%, -50%);
+  animation: bulbTwinkle 2.1s ease-in-out infinite;
+}
+
+@keyframes bulbTwinkle {
+  0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.75); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.35); }
+}
+
+.intro-header {
+  position: relative;
+  z-index: 5;
+  margin-top: 42px;
+  text-align: center;
+}
+
+.intro-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--paper-cream);
+  border: 3px solid var(--ink);
+  box-shadow:
+    0 0 0 3px var(--paper-white),
+    0 4px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--xmas-red);
+  animation: floatGentle 3.2s ease-in-out infinite;
+}
+
+/* Zona central del sobre animado */
+.intro-envelope-stage {
+  position: relative;
+  z-index: 5;
+  width: min(82%, 315px);
+  aspect-ratio: 1 / 0.88;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.intro-aura {
+  position: absolute;
+  width: 118%;
+  height: 118%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 243, 176, 0.78) 0%,
+    rgba(255, 214, 102, 0.25) 48%,
+    rgba(255, 214, 102, 0) 72%
+  );
+  animation: auraPulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.intro-rays {
+  position: absolute;
+  width: 135%;
+  height: 135%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 245, 180, 0.26) 0deg 12deg,
+    rgba(255, 245, 180, 0) 12deg 24deg
+  );
+  mask-image: radial-gradient(circle, black 20%, transparent 68%);
+  -webkit-mask-image: radial-gradient(circle, black 20%, transparent 68%);
+  animation: spinSlow 24s linear infinite;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.intro-rays.rays-burst {
+  opacity: 1;
+  animation-duration: 7s;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes auraPulse {
+  0%, 100% { transform: scale(0.94); opacity: 0.72; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: envelopeFloat 3.4s ease-in-out infinite;
+  cursor: pointer;
+}
+
+.envelope-shadow {
+  position: absolute;
+  bottom: -14px;
+  width: 74%;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(18, 42, 76, 0.26);
+  filter: blur(4px);
+  animation: envelopeShadowPulse 3.4s ease-in-out infinite;
+}
+
+@keyframes envelopeFloat {
+  0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+  50% { transform: translateY(-10px) rotate(1.4deg); }
+}
+
+@keyframes envelopeShadowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(0.86); opacity: 0.18; }
+}
+
+.envelope-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 20px rgba(17, 36, 68, 0.32));
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+}
+
+/* Brillo vivo sobre el sello de cera del sobre cerrado */
+.seal-sparkle {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 56px;
+  height: 56px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 244, 163, 0.75) 0%, rgba(255, 212, 59, 0) 70%);
+  animation: sealGlow 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sealGlow {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.45; }
+  50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.95; }
+}
+
+.envelope-wrapper.is-opening {
+  animation: envelopeOpenPop 0.95s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes envelopeOpenPop {
+  0% { transform: scale(1) rotate(0deg); }
+  22% { transform: scale(0.88, 1.06) rotate(-3deg); }
+  52% { transform: scale(1.12) rotate(2deg) translateY(-8px); }
+  100% { transform: scale(1.06) rotate(0deg) translateY(-4px); }
+}
+
+/* Partículas festivas al abrir el sobre o descongelar */
+.burst-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 1.35rem;
+  pointer-events: none;
+  z-index: 25;
+  animation: particleFly 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes particleFly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));
+  }
+}
+
+/* Tarjeta inferior del formulario de clave */
+.intro-card {
+  position: relative;
+  z-index: 5;
+  width: min(94%, 356px);
+  background: rgba(255, 253, 245, 0.96);
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  padding: 18px 18px 20px;
+  text-align: center;
+  box-shadow:
+    0 0 0 4px var(--paper-white),
+    0 9px 0 rgba(24, 34, 48, 0.28),
+    0 16px 32px rgba(13, 30, 58, 0.32);
+}
+
+.intro-title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.intro-subtitle {
+  margin: 0 0 14px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.intro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.intro-input {
+  width: 100%;
+  height: 50px;
+  border-radius: 16px;
+  border: 3.5px solid var(--ink);
+  background: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+  outline: none;
+  box-shadow: inset 0 3px 6px rgba(24, 34, 48, 0.1);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.intro-input::placeholder {
+  color: #95a5b8;
+  font-weight: 600;
+}
+
+.intro-input:focus {
+  border-color: var(--xmas-red);
+  box-shadow:
+    0 0 0 3px rgba(230, 57, 70, 0.22),
+    inset 0 2px 4px rgba(24, 34, 48, 0.08);
+}
+
+.intro-input.input-error {
+  border-color: var(--xmas-red);
+  background: #fff1f2;
+}
+
+/* --------------------------------------------------------------------------
+   2. EL MAPA — RECORRIDO ESTILO MARIO DS (VERTICAL 900x1600)
+   -------------------------------------------------------------------------- */
+
+.map-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Se funde de forma continua con el borde superior (#1b3f7a) e inferior (#dceeff) de fondo_mapa.svg */
+  background: linear-gradient(180deg, #1b3f7a 0%, #1b3f7a 28%, #dceeff 72%, #dceeff 100%);
+}
+
+/* Escenario interno con relación exacta 900:1600 para que nodos, cabaña y camino coincidan 1:1 */
+.map-world {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 900 / 1600;
+  max-height: 100%;
+  flex-shrink: 0;
+}
+
+.map-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.map-path-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Elementos ambientales animados del mapa (humo de cabaña, brillo lago, título) */
+.map-title-banner {
+  position: absolute;
+  top: calc(12px + var(--safe-top));
+  left: calc(14px + var(--safe-left));
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  background: var(--paper-cream);
+  border: 3.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 3px var(--paper-white),
+    0 4px 0 var(--ink),
+    0 8px 16px rgba(15, 28, 52, 0.25);
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.map-progress-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--xmas-gold);
+  border: 2px solid var(--ink);
+  font-size: 0.82rem;
+}
+
+/* Humo animado saliendo de la chimenea de la cabaña (765+38=803, 510-96=414 en 900x1600) */
+.chimney-smoke-anchor {
+  position: absolute;
+  left: 89.2%;
+  top: 25.8%;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.smoke-puff {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  border: 2px solid rgba(35, 65, 99, 0.35);
+  animation: smokeRise 3.6s ease-out infinite;
+}
+
+.smoke-puff:nth-child(2) {
+  animation-delay: 1.2s;
+}
+
+.smoke-puff:nth-child(3) {
+  animation-delay: 2.4s;
+}
+
+@keyframes smokeRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 4px) scale(0.45);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-16px, -48px) scale(1.45);
+  }
+}
+
+/* Brillo cálido respirando en las ventanas de la cabaña */
+.cottage-window-glow {
+  position: absolute;
+  left: 85%;
+  top: 32.5%;
+  width: 68px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 115, 0.55) 0%, rgba(255, 210, 77, 0) 72%);
+  animation: auraPulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Nodos del mapa (7 paradas) */
+.map-nodes-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+}
+
+.map-node {
+  position: absolute;
+  transform: translate(-50%, -62%);
+  width: 16.5%;
+  max-width: 74px;
+  min-width: 54px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: filter 0.2s ease;
+}
+
+.map-node.node-final {
+  width: 21%;
+  max-width: 94px;
+  min-width: 68px;
+  transform: translate(-50%, -66%);
+}
+
+/* Anillo pulsante en el nodo objetivo actual */
+.map-node__ring {
+  position: absolute;
+  bottom: 2%;
+  width: 86%;
+  height: 42%;
+  border-radius: 50%;
+  border: 3.5px solid var(--xmas-gold);
+  box-shadow: 0 0 14px rgba(255, 212, 59, 0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.map-node.is-next-target .map-node__ring {
+  opacity: 1;
+  animation: targetRingPulse 1.7s ease-out infinite;
+}
+
+@keyframes targetRingPulse {
+  0% {
+    transform: scale(0.82);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.map-node__sprite-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-node__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(20, 38, 68, 0.3));
+}
+
+/* Animaciones vivas por estado de nodo */
+.map-node.is-unlocked:not(.node-final) .map-node__sprite-wrap {
+  animation: starBob 2.4s ease-in-out infinite;
+}
+
+.map-node.node-final.is-unlocked .map-node__sprite-wrap {
+  animation: finalGiftFloat 2.6s ease-in-out infinite;
+}
+
+.map-node.is-locked .map-node__img {
+  width: 84%;
+  height: 84%;
+  animation: frozenIdle 3.8s ease-in-out infinite;
+}
+
+.map-node:active .map-node__sprite-wrap {
+  transform: scale(0.9) !important;
+}
+
+@keyframes starBob {
+  0%, 100% { transform: translateY(0) rotate(-3deg) scale(1); }
+  50% { transform: translateY(-5px) rotate(3deg) scale(1.05); }
+}
+
+@keyframes finalGiftFloat {
+  0%, 100% { transform: translateY(0) scale(1) rotate(-2deg); }
+  50% { transform: translateY(-7px) scale(1.07) rotate(2deg); }
+}
+
+@keyframes frozenIdle {
+  0%, 90%, 100% { transform: rotate(0deg); filter: drop-shadow(0 5px 8px rgba(20, 38, 68, 0.28)) brightness(1); }
+  95% { transform: rotate(-3deg); filter: drop-shadow(0 5px 12px rgba(140, 224, 255, 0.7)) brightness(1.12); }
+}
+
+/* Animación de descongelado (thaw) */
+.map-node.is-thawing .map-node__sprite-wrap {
+  animation: lockThawBreak 0.78s cubic-bezier(0.36, 0.07, 0.19, 0.97) forwards !important;
+}
+
+.map-node.just-unlocked .map-node__sprite-wrap {
+  animation: nodePopReveal 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both !important;
+}
+
+@keyframes lockThawBreak {
+  0% { transform: scale(1) rotate(0deg); filter: brightness(1); opacity: 1; }
+  20% { transform: scale(1.08) rotate(-8deg); filter: brightness(1.3); }
+  40% { transform: scale(1.12) rotate(8deg); filter: brightness(1.5); }
+  65% { transform: scale(1.22) rotate(-5deg); filter: brightness(1.8); opacity: 0.9; }
+  100% { transform: scale(0.3) rotate(16deg); filter: brightness(2); opacity: 0; }
+}
+
+@keyframes nodePopReveal {
+  0% { transform: scale(0.2) rotate(-20deg); opacity: 0; }
+  65% { transform: scale(1.22) rotate(6deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Badge numérico / check del nodo */
+.map-node__badge {
+  position: absolute;
+  bottom: -4px;
+  right: -2px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--paper-cream);
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  z-index: 3;
+}
+
+.map-node.is-completed .map-node__badge {
+  background: #4cd972;
+  color: var(--ink);
+}
+
+.map-node.is-locked .map-node__badge {
+  background: #d7eefc;
+  color: #35597a;
+}
+
+/* Etiqueta flotante discreta debajo del Nodo Final cuando está desbloqueado */
+.final-ready-pill {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--xmas-red);
+  color: #ffffff;
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 0 0 2px #ffffff, 0 3px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  z-index: 5;
+  animation: floatGentle 1.8s ease-in-out infinite;
+}
+
+/* Personaje de Aless sobre el mapa */
+.map-character-anchor {
+  position: absolute;
+  z-index: 18;
+  transform: translate(-50%, -86%);
+  pointer-events: none;
+  will-change: left, top;
+}
+
+.map-character-anchor .aless-puppet {
+  width: clamp(68px, 18.5vw, 88px);
+  height: clamp(98px, 26.5vw, 126px);
+}
+
+/* Huellitas / puffs de nieve al caminar */
+.snow-step-puff {
+  position: absolute;
+  width: 12px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid rgba(24, 34, 48, 0.22);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 14;
+  animation: snowPuffFade 0.75s ease-out forwards;
+}
+
+@keyframes snowPuffFade {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.5); }
+  100% { opacity: 0; transform: translate(-50%, -95%) scale(1.4); }
+}
+
+/* --------------------------------------------------------------------------
+   3. NODO FINAL — LA CARTA FINAL PARA ALESS
+   -------------------------------------------------------------------------- */
+
+.final-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(46px + var(--safe-top)) 14px calc(18px + var(--safe-bottom));
+  background: url('../assets/images/final/fondo_final.svg') center center / cover no-repeat;
+  overflow: hidden;
+}
+
+/* Luces animadas sobre la guirnalda de fondo_final.svg */
+.final-lights-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Contenedor del pergamino con proporción exacta 780:1160 de papel_carta_final.svg */
+.final-letter-shell {
+  position: relative;
+  z-index: 10;
+  width: min(91%, calc((100dvh - 150px) * 780 / 1160));
+  aspect-ratio: 780 / 1160;
+  margin: auto 0;
+  flex: 0 0 auto;
+  animation: letterUnfold 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes letterUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.86) rotate(-2deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.02) rotate(0.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.final-letter-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 32px rgba(5, 13, 28, 0.55));
+  pointer-events: none;
+}
+
+/* Área desplazable interna encerrada exactamente debajo del sello y dentro del borde punteado */
+.final-letter-scroll {
+  position: absolute;
+  z-index: 2;
+  top: 12.5%;
+  bottom: 9.5%;
+  left: 11.5%;
+  right: 11.5%;
+  padding: 4px 8px 12px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: #e8b84b transparent;
+}
+
+.final-letter-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.final-letter-scroll::-webkit-scrollbar-thumb {
+  background: rgba(232, 184, 75, 0.7);
+  border-radius: 999px;
+}
+
+.final-polaroid-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 2px 0 12px;
+}
+
+.final-polaroid {
+  width: 56%;
+  max-width: 175px;
+  height: auto;
+  transform: rotate(-2.5deg);
+  filter: drop-shadow(0 6px 12px rgba(24, 34, 48, 0.22));
+  animation: polaroidSway 4.5s ease-in-out infinite;
+}
+
+@keyframes polaroidSway {
+  0%, 100% { transform: rotate(-2.5deg) translateY(0); }
+  50% { transform: rotate(1.8deg) translateY(-3px); }
+}
+
+.final-letter-date {
+  margin: 0 0 4px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--xmas-red);
+}
+
+.final-letter-heading {
+  margin: 0 0 12px;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.final-letter-paragraph {
+  margin: 0 0 12px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.52;
+  color: #273649;
+  text-align: left;
+}
+
+.final-letter-signature {
+  margin: 16px 0 4px;
+  text-align: right;
+  font-family: var(--font-hand);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--xmas-red);
+}
+
+.final-actions {
+  position: relative;
+  z-index: 10;
+  width: min(88%, 320px);
+}
+
+.final-actions .btn-sticker {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   4. PLACEHOLDER DE MINIJUEGOS PARA FASE 1 (SE REEMPLAZAN EN FASES 2 Y 3)
+   -------------------------------------------------------------------------- */
+
+.game-stage-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(180deg, #1b3f7a 0%, #3a86d8 60%, #9ad6fa 100%);
+  color: #ffffff;
+}
+
+
+/* ==========================================================================
+   HUD COMPARTIDO DE MINIJUEGOS (BOTÓN MAPA, PUNTAJE, RELOJ, VIDAS)
+   ========================================================================== */
+
+.game-screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.game-hud {
+  position: absolute;
+  top: calc(12px + var(--safe-top));
+  left: calc(12px + var(--safe-left));
+  right: calc(64px + var(--safe-right));
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+/* Si el botón debug está visible, dejamos espacio para los 2 íconos superiores derechos */
+body.has-debug .game-hud {
+  right: calc(114px + var(--safe-right));
+}
+
+.hud-back-btn {
+  pointer-events: auto;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--paper-cream);
+  border: 3.5px solid var(--ink);
+  box-shadow:
+    0 0 0 2.5px var(--paper-white),
+    0 4px 0 var(--ink),
+    0 6px 14px rgba(15, 28, 52, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hud-back-btn:active {
+  transform: translateY(3px) scale(0.94);
+}
+
+.hud-stat-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  min-height: 42px;
+  background: var(--paper-cream);
+  border: 3.5px solid var(--ink);
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 2.5px var(--paper-white),
+    0 4px 0 var(--ink),
+    0 6px 14px rgba(15, 28, 52, 0.25);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.hud-stat-pill.is-danger {
+  background: #ffe3e6;
+  border-color: var(--xmas-red-dark);
+  color: var(--xmas-red-dark);
+  animation: dangerPulse 0.7s ease-in-out infinite;
+}
+
+@keyframes dangerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* ==========================================================================
+   NIVEL 1 — LLUVIA DE FAVORITOS (CANVAS TÁCTIL)
+   ========================================================================== */
+
+.l1-root {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  background: linear-gradient(180deg, #2b7de9 0%, #69b8fa 58%, #b9dbf8 100%);
+}
+
+.l1-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.l1-score-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.l1-mini-bar {
+  width: 64px;
+  height: 11px;
+  border-radius: 999px;
+  background: #e2ecf7;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.l1-mini-bar__fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2ea44f 0%, #5be37d 100%);
+  transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.l1-touch-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(10px + var(--safe-bottom));
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(255, 253, 245, 0.88);
+  border: 2.5px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.l1-touch-hint.is-faded {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   NIVEL 2 — EL PUENTE DE NIEVE (TRIVIA PERSONAL 6 TRAMOS)
+   ========================================================================== */
+
+.l2-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1e4d8c 0%, #1e4d8c 35%, #163a6b 65%, #163a6b 100%);
+}
+
+/* Escena superior del puente de borde a borde con proporción exacta 900:885 */
+.l2-bridge-stage {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Contenedor interno 900:885 real para que las coordenadas X/Y del puente coincidan 1:1 */
+.l2-bridge-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 900 / 885;
+  margin: 0 auto;
+}
+
+@media (max-height: 700px) {
+  .l2-bridge-viewport {
+    width: auto;
+    height: 41dvh;
+  }
+}
+
+.l2-bg-cropped {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* 1600 / 885 = 180.79% para mostrar exactamente y: 0..885 de fondo_nivel2.svg */
+  height: 180.79%;
+  max-width: none;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* Bombillitos animados sobre el cable del puente */
+.l2-bulb-glow {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 244, 160, 0.4) 0%, rgba(255, 212, 59, 0) 72%);
+  pointer-events: none;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.l2-bulb-glow.is-lit {
+  background: radial-gradient(circle, rgba(255, 248, 175, 1) 0%, rgba(255, 212, 59, 0.45) 45%, rgba(255, 212, 59, 0) 75%);
+  animation: bulbTwinkle 1.6s ease-in-out infinite;
+}
+
+/* Aless sobre el puente */
+.l2-char-anchor {
+  position: absolute;
+  z-index: 15;
+  transform: translate(-50%, -90%);
+  pointer-events: none;
+  will-change: left, top;
+}
+
+.l2-char-anchor .aless-puppet {
+  width: clamp(50px, 14vw, 66px);
+  height: clamp(72px, 20vw, 95px);
+}
+
+/* Panel inferior de Trivia */
+.l2-trivia-panel {
+  position: relative;
+  z-index: 20;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 16px calc(18px + var(--safe-bottom));
+  background: linear-gradient(180deg, #18437a 0%, #122f59 100%);
+  border-top: 4.5px solid #ffffff;
+  box-shadow: 0 -8px 24px rgba(9, 22, 44, 0.35);
+}
+
+.l2-question-card {
+  position: relative;
+  background: var(--paper-cream);
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  padding: 14px 16px;
+  box-shadow:
+    0 0 0 3.5px var(--paper-white),
+    0 6px 0 rgba(12, 24, 44, 0.35);
+  text-align: center;
+}
+
+.l2-step-chip {
+  display: inline-block;
+  padding: 3px 11px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+  background: var(--xmas-gold);
+  border: 2.5px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.l2-question-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 4.3vw, 1.16rem);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.l2-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.l2-option-btn {
+  position: relative;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 3.5px solid var(--ink);
+  box-shadow:
+    0 0 0 2.5px var(--paper-white),
+    0 4px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(0.96rem, 4vw, 1.06rem);
+  font-weight: 700;
+  text-align: left;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition:
+    transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.18s ease,
+    opacity 0.2s ease;
+}
+
+.l2-option-btn:active:not(:disabled) {
+  transform: translateY(3px) scale(0.985);
+  box-shadow:
+    0 0 0 2.5px var(--paper-white),
+    0 1.5px 0 var(--ink);
+}
+
+.l2-option-btn.is-correct {
+  background: linear-gradient(180deg, #6bf08e 0%, #2ea44f 100%);
+  color: #ffffff;
+  text-shadow: 0 1.5px 0 rgba(0, 0, 0, 0.25);
+  transform: scale(1.02);
+}
+
+.l2-option-btn.is-wrong {
+  background: #ffe0e3;
+  color: #8c232c;
+  text-decoration: line-through;
+  opacity: 0.72;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6);
+  transform: translateY(2px);
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   NIVEL 3 — MEMORAMA DE MOMENTOS (CUADRÍCULA 3x4 CON GIRO 3D)
+   ========================================================================== */
+
+.l3-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(64px + var(--safe-top)) 14px calc(22px + var(--safe-bottom));
+  background: url('../assets/images/nivel3/fondo_nivel3.svg') center center / cover no-repeat;
+  overflow: hidden;
+}
+
+.l3-grid {
+  position: relative;
+  z-index: 15;
+  width: min(96%, 358px);
+  max-height: calc(100dvh - 110px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  align-content: center;
+}
+
+.l3-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 300 / 360;
+  perspective: 900px;
+  -webkit-perspective: 900px;
+  cursor: pointer;
+  opacity: 0;
+  animation: cardDealIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes cardDealIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.l3-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.l3-card.is-flipped .l3-card__inner,
+.l3-card.is-matched .l3-card__inner {
+  transform: rotateY(180deg);
+}
+
+.l3-card.is-matched {
+  animation: cardMatchPop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes cardMatchPop {
+  0%   { transform: scale(1); opacity: 1; }
+  45%  { transform: scale(1.1) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.l3-card__face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+  filter: drop-shadow(0 5px 8px rgba(6, 20, 16, 0.38));
+}
+
+.l3-card__back {
+  transform: rotateY(0deg);
+}
+
+.l3-card__front {
+  transform: rotateY(180deg);
+}
+
+.l3-card__face img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.l3-card.is-matched .l3-card__front {
+  filter:
+    drop-shadow(0 0 8px rgba(255, 224, 102, 0.85))
+    drop-shadow(0 5px 8px rgba(6, 20, 16, 0.35));
+}
+
+
+/* ==========================================================================
+   NIVEL 4 — ¡HUYE DEL GALLO HASTA EL GYM! (RUNNER LATERAL EN CANVAS)
+   ========================================================================== */
+
+.l4-root {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  background: linear-gradient(180deg, #21559c 0%, #58a8f0 50%, #eef7ff 100%);
+}
+
+.l4-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.l4-progress-strip {
+  position: absolute;
+  top: calc(62px + var(--safe-top));
+  left: 14px;
+  right: 14px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 253, 245, 0.94);
+  border: 3px solid var(--ink);
+  box-shadow:
+    0 0 0 2.5px var(--paper-white),
+    0 4px 0 var(--ink);
+  pointer-events: none;
+}
+
+.l4-progress-track {
+  position: relative;
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: #dce7f3;
+  border: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.l4-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffd43b 0%, #2ea44f 100%);
+  transition: width 0.12s linear;
+}
+
+.l4-progress-label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.l4-tap-zone-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(20px + var(--safe-bottom));
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: rgba(255, 253, 245, 0.92);
+  border: 3px solid var(--ink);
+  box-shadow: 0 0 0 2px #ffffff, 0 4px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.4s ease;
+}
+
+.l4-tap-zone-hint.is-faded {
+  opacity: 0;
+}
+
+/* ==========================================================================
+   NIVEL 5 — NO DERRITAS AL MUÑECO DE NIEVE (ADIVINA LA FRASE)
+   ========================================================================== */
+
+.l5-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2b7de9 0%, #2b7de9 35%, #11284a 65%, #11284a 100%);
+}
+
+/* Escena superior de borde a borde con proporción 900:735 de fondo_nivel5.svg */
+.l5-stage-top {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.l5-stage-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 900 / 735;
+  margin: 0 auto;
+}
+
+@media (max-height: 700px) {
+  .l5-stage-viewport {
+    width: auto;
+    height: 36dvh;
+  }
+}
+
+.l5-bg-cropped {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* 1600 / 735 = 217.69% para mostrar exactamente y: 0..735 de fondo_nivel5.svg */
+  height: 217.69%;
+  max-width: none;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* Halo animado sobre el sol travieso (775, 190 en 900x735) */
+.l5-sun-pulse {
+  position: absolute;
+  left: 86.1%;
+  top: 25.85%;
+  width: 92px;
+  height: 92px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 230, 90, 0.55) 0%, rgba(255, 196, 36, 0) 72%);
+  animation: auraPulse 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.l5-sun-pulse.sun-flare {
+  animation: sunHeatFlare 0.55s ease-out;
+}
+
+@keyframes sunHeatFlare {
+  0% { transform: translate(-50%, -50%) scale(1); background: radial-gradient(circle, rgba(255, 140, 40, 0.95) 0%, rgba(255, 200, 50, 0) 75%); }
+  50% { transform: translate(-50%, -50%) scale(1.85); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Muñeco de nieve animado en el centro del escenario */
+.l5-snowman-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 2.5%;
+  transform: translateX(-50%);
+  width: 44%;
+  max-width: 175px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.l5-snowman-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 90%;
+  animation: snowmanIdle 2.8s ease-in-out infinite;
+}
+
+.l5-snowman-img.is-melting {
+  animation: snowmanMeltHit 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.l5-snowman-img.is-happy {
+  animation: puppetCelebrate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+}
+
+@keyframes snowmanIdle {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg) scale(1, 1); }
+  50% { transform: translateY(-3px) rotate(1.5deg) scale(1.02, 0.985); }
+}
+
+@keyframes snowmanMeltHit {
+  0% { transform: scale(1, 1) rotate(0deg); filter: brightness(1); }
+  25% { transform: scale(1.1, 0.88) rotate(-5deg); filter: brightness(1.25); }
+  55% { transform: scale(0.94, 1.04) rotate(4deg); }
+  100% { transform: scale(1, 1) rotate(0deg); filter: brightness(1); }
+}
+
+/* Panel inferior: frase en 2 líneas + teclado A-Z */
+.l5-panel-bottom {
+  position: relative;
+  z-index: 20;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 10px calc(16px + var(--safe-bottom));
+  background: linear-gradient(180deg, #1b3f73 0%, #11284a 100%);
+  border-top: 4.5px solid #ffffff;
+  box-shadow: 0 -8px 24px rgba(8, 20, 40, 0.35);
+}
+
+.l5-phrase-box {
+  width: 100%;
+  max-width: 366px;
+  background: rgba(255, 253, 245, 0.96);
+  border: 3.5px solid var(--ink);
+  border-radius: 22px;
+  padding: 12px 10px;
+  box-shadow:
+    0 0 0 3px var(--paper-white),
+    0 5px 0 rgba(10, 22, 42, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 104px;
+}
+
+.l5-phrase-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.l5-slot {
+  width: clamp(27px, 7.6vw, 33px);
+  height: clamp(34px, 9.2vw, 40px);
+  border-radius: 9px;
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 2.5px 0 var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 4.4vw, 1.24rem);
+  font-weight: 700;
+  color: var(--ink);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease;
+}
+
+.l5-slot.is-revealed {
+  background: #fff3bf;
+  transform: scale(1.04);
+}
+
+.l5-slot.is-hint {
+  background: #d3f9d8;
+}
+
+.l5-slot-space {
+  width: clamp(12px, 3.5vw, 16px);
+  height: 1px;
+}
+
+.l5-celebration-banner {
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 5.5vw, 1.58rem);
+  font-weight: 700;
+  color: var(--xmas-red);
+  text-align: center;
+  letter-spacing: 0.02em;
+  animation: modalPopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Teclado táctil A-Z (3 filas amplias de 9-9-8 teclas) */
+.l5-keyboard {
+  width: 100%;
+  max-width: 372px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.l5-kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.l5-key {
+  flex: 1 1 0;
+  max-width: 38px;
+  height: clamp(40px, 10.5vw, 46px);
+  border-radius: 11px;
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  box-shadow:
+    0 0 0 1.5px var(--paper-white),
+    0 3.5px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease, background 0.15s ease, opacity 0.18s ease;
+}
+
+.l5-key:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 0 0 1.5px var(--paper-white),
+    0 1px 0 var(--ink);
+}
+
+.l5-key.key-hit {
+  background: #69db7c;
+  color: var(--ink);
+  opacity: 0.88;
+  transform: translateY(2px);
+  box-shadow: 0 1.5px 0 var(--ink);
+}
+
+.l5-key.key-miss {
+  background: #ffc9c9;
+  color: #8a222a;
+  opacity: 0.52;
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   NIVEL 6 — ¿ALESS O YO? (TARJETAS DESLIZABLES ESTILO TINDER + BOTONES)
+   ========================================================================== */
+
+.l6-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(64px + var(--safe-top)) 16px calc(22px + var(--safe-bottom));
+  background: url('../assets/images/nivel6/fondo_nivel6.svg') center center / cover no-repeat;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.l6-deck-area {
+  position: relative;
+  z-index: 15;
+  width: min(88%, 326px);
+  aspect-ratio: 680 / 780;
+  margin: auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tarjeta trasera decorativa de la baraja */
+.l6-card-backstack {
+  position: absolute;
+  inset: 0;
+  transform: scale(0.94) translateY(12px) rotate(-2deg);
+  opacity: 0.72;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.l6-card-backstack img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Tarjeta frontal interactiva */
+.l6-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  animation: cardEnterPop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.l6-card:active {
+  cursor: grabbing;
+}
+
+@keyframes cardEnterPop {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.l6-card__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 26px rgba(18, 6, 26, 0.48));
+  pointer-events: none;
+}
+
+.l6-card__body {
+  position: absolute;
+  top: 22%;
+  bottom: 14%;
+  left: 13%;
+  right: 13%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  pointer-events: none;
+}
+
+.l6-card__counter {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fff0f6;
+  border: 2.5px solid var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #a61e4d;
+}
+
+.l6-card__question {
+  margin: auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 5.3vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.l6-card__dirs {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #7c8b9e;
+}
+
+/* Stickers dinámicos (sticker_aless.png / sticker_yo.png) que emergen al arrastrar */
+.l6-choice-stamp {
+  position: absolute;
+  top: 12%;
+  width: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.08s linear;
+}
+
+.l6-choice-stamp.stamp-aless {
+  left: 8%;
+  transform: rotate(-12deg) scale(0.85);
+}
+
+.l6-choice-stamp.stamp-yo {
+  right: 8%;
+  transform: rotate(12deg) scale(0.85);
+}
+
+.l6-choice-stamp img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+
+.l6-choice-stamp span {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 700;
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.l6-choice-stamp.stamp-aless span {
+  background: #ffdeeb;
+  color: #a61e4d;
+}
+
+.l6-choice-stamp.stamp-yo span {
+  background: #d0ebff;
+  color: #1864ab;
+}
+
+/* Botones táctiles inferiores (Aless / Yo) con sus mini stickers */
+.l6-buttons-row {
+  position: relative;
+  z-index: 20;
+  width: min(94%, 348px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.l6-choice-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 58px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 3.5px solid var(--ink);
+  box-shadow:
+    0 0 0 3px var(--paper-white),
+    0 5px 0 var(--ink),
+    0 10px 18px rgba(15, 6, 24, 0.35);
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+}
+
+.l6-choice-btn.btn-aless {
+  background: linear-gradient(180deg, #fff0f6 0%, #fcc2d7 100%);
+}
+
+.l6-choice-btn.btn-yo {
+  background: linear-gradient(180deg, #e7f5ff 0%, #a5d8ff 100%);
+}
+
+.l6-choice-btn:active {
+  transform: translateY(4px) scale(0.96);
+  box-shadow:
+    0 0 0 3px var(--paper-white),
+    0 1.5px 0 var(--ink);
+}
+
+.l6-choice-btn img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+
+/* ==========================================================================
+   PANTALLA DE CARGA INICIAL (~6 SEGUNDOS) — DEDICATORIA DE ALE PARA ALESS
+   ========================================================================== */
+
+.loading-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(26px + var(--safe-top)) 18px calc(24px + var(--safe-bottom));
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 226, 130, 0.22) 0%, rgba(255, 210, 80, 0) 62%),
+    linear-gradient(180deg, #102347 0%, #1c3f7a 52%, #132952 100%);
+  overflow: hidden;
+}
+
+.loading-top {
+  position: relative;
+  z-index: 10;
+  width: min(92%, 330px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.loading-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--paper-cream);
+  border: 3px solid var(--ink);
+  box-shadow:
+    0 0 0 2.5px var(--paper-white),
+    0 4px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.loading-spinner-star {
+  display: inline-block;
+  animation: spinStarPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes spinStarPulse {
+  0%, 100% { transform: rotate(-12deg) scale(0.95); }
+  50% { transform: rotate(18deg) scale(1.2); }
+}
+
+.loading-pct {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--xmas-gold);
+  border: 2px solid var(--ink);
+  font-size: 0.8rem;
+}
+
+.loading-bar-track {
+  width: 100%;
+  height: 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px solid var(--ink);
+  box-shadow: 0 3px 0 rgba(12, 22, 40, 0.35);
+  overflow: hidden;
+  padding: 1px;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--xmas-red) 0px,
+    var(--xmas-red) 10px,
+    #ff6b78 10px,
+    #ff6b78 20px
+  );
+  background-size: 28px 28px;
+  animation: candyStripeMove 0.9s linear infinite;
+}
+
+@keyframes candyStripeMove {
+  from { background-position: 0 0; }
+  to { background-position: 28px 0; }
+}
+
+.loading-card {
+  position: relative;
+  z-index: 10;
+  width: min(96%, 356px);
+  background: var(--paper-cream);
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  padding: 20px 18px 18px;
+  text-align: center;
+  box-shadow:
+    0 0 0 4.5px var(--paper-white),
+    0 10px 0 rgba(12, 24, 46, 0.38),
+    0 20px 38px rgba(5, 12, 26, 0.45);
+  animation: modalPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.loading-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2.5px dashed #e6bc53;
+  border-radius: 19px;
+  pointer-events: none;
+}
+
+.loading-card__sparkles {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+  letter-spacing: 0.15em;
+}
+
+.loading-main-msg {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: clamp(0.95rem, 3.9vw, 1.04rem);
+  font-weight: 800;
+  line-height: 1.46;
+  color: var(--ink);
+}
+
+.loading-divider {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 13px 0 12px;
+}
+
+.loading-divider span {
+  flex: 1;
+  max-width: 72px;
+  height: 2px;
+  background: #e6bc53;
+  border-radius: 999px;
+}
+
+.loading-divider em {
+  font-style: normal;
+  font-size: 1.05rem;
+}
+
+.loading-lyrics-box {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 12px 12px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fff6d1 0%, #ffecb3 100%);
+  border: 2.5px solid var(--ink);
+  box-shadow: 0 3px 0 rgba(24, 34, 48, 0.16);
+}
+
+.loading-lyric-line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(0.92rem, 3.75vw, 1.01rem);
+  font-weight: 700;
+  line-height: 1.38;
+  color: #203047;
+}
+
+.loading-lyric-line + .loading-lyric-line {
+  margin-top: 4px;
+}
+
+.loading-lyric-line:last-child {
+  color: var(--xmas-red-dark);
+}
+
+.loading-footer {
+  position: relative;
+  z-index: 10;
+}
+
+.loading-credit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--paper-cream);
+  border: 3.5px solid var(--ink);
+  box-shadow:
+    0 0 0 3px var(--paper-white),
+    0 4px 0 var(--ink),
+    0 8px 18px rgba(5, 12, 26, 0.35);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.loading-heart-icon {
+  width: 22px;
+  height: 22px;
+  animation: heartBeatAlive 1.15s ease-in-out infinite;
+}
+
+@keyframes heartBeatAlive {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.24); }
+  45% { transform: scale(0.96); }
+  65% { transform: scale(1.16); }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#13254a" />
+  <title>Regalo de Navidad para Aless 🎄</title>
+
+  <!-- Tipografías festivas con fallback seguro a ui-rounded de iOS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/games.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="stage-frame">
+      <!-- Escenario principal 9:16 (900x1600 lógico) -->
+      <main id="stage" aria-live="polite"></main>
+
+      <!-- Capa global de nieve animada multicapa -->
+      <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+      <!-- Controles flotantes globales (Sonido + Debug opcional) -->
+      <div id="global-controls">
+        <button
+          id="btn-debug"
+          class="sticker-icon-btn debug-pill hidden"
+          type="button"
+          title="Opciones de prueba"
+          aria-label="Opciones de prueba"
+        >
+          🛠️
+        </button>
+        <button
+          id="btn-sound"
+          class="sticker-icon-btn"
+          type="button"
+          title="Activar o silenciar sonido"
+          aria-label="Activar o silenciar sonido"
+        >
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+        </button>
+      </div>
+
+      <!-- Capa global de ventanas flotantes (modales) -->
+      <div id="modal-root" class="hidden" role="dialog" aria-modal="true"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

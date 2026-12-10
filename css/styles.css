@@ -1,0 +1,670 @@
+/* ==========================================================================
+   SISTEMA VISUAL PAPER-CRAFT / STICKER NAVIDEÑO — REGALO PARA ALESS
+   Optimizado 100% para iPhone / Safari Vertical (Portrait 9:16)
+   ========================================================================== */
+
+:root {
+  --ink: #182230;
+  --ink-soft: #2c3e55;
+  --paper-white: #ffffff;
+  --paper-cream: #fffdf5;
+  --paper-warm: #fff6d6;
+  --xmas-red: #e63946;
+  --xmas-red-dark: #b81d2a;
+  --xmas-red-light: #ff5c6a;
+  --xmas-green: #2ea44f;
+  --xmas-green-dark: #1d7837;
+  --xmas-green-light: #4cd972;
+  --xmas-gold: #ffd43b;
+  --xmas-gold-dark: #d99416;
+  --xmas-ice: #8ce0ff;
+  --xmas-sky-dark: #13254a;
+  --xmas-sky-mid: #1f4684;
+
+  --font-display: 'Fredoka', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Caveat', 'Snell Roundhand', cursive;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: radial-gradient(circle at 50% 25%, #234b8a 0%, #10203f 70%, #091326 100%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+  font-family: inherit;
+}
+
+button {
+  font-family: var(--font-display);
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   CONTENEDOR PRINCIPAL Y ESCENARIO RESPONSIVO 9:16
+   En móvil vertical llena toda la pantalla; en desktop mantiene marco 9:16
+   ========================================================================== */
+
+#app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#stage-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: calc(100dvh * 9 / 16);
+  max-height: 100dvh;
+  overflow: hidden;
+  background: var(--xmas-sky-dark);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* En teléfonos verticales reales (hasta 520px de ancho), ocupar 100% completo sin bandas laterales */
+@media (max-width: 520px) and (orientation: portrait) {
+  #stage-frame {
+    max-width: 100vw;
+    max-height: 100dvh;
+    width: 100vw;
+    height: 100dvh;
+    box-shadow: none;
+  }
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+#snow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* Transición suave entre pantallas */
+.screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  animation: screenFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.screen.screen-exit {
+  animation: screenFadeOut 0.35s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes screenFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+/* ==========================================================================
+   CONTROLES FLOTANTES GLOBALES (SONIDO Y DEBUG)
+   ========================================================================== */
+
+#global-controls {
+  position: absolute;
+  top: calc(12px + var(--safe-top));
+  right: calc(12px + var(--safe-right));
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sticker-icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--paper-cream);
+  border: 3.5px solid var(--ink);
+  box-shadow:
+    0 0 0 3px var(--paper-white),
+    0 5px 0 var(--ink),
+    0 8px 16px rgba(15, 28, 52, 0.32);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+}
+
+.sticker-icon-btn:active {
+  transform: translateY(3px) scale(0.95);
+  box-shadow:
+    0 0 0 3px var(--paper-white),
+    0 2px 0 var(--ink),
+    0 4px 8px rgba(15, 28, 52, 0.25);
+}
+
+.sticker-icon-btn.is-muted {
+  background: #eef3f9;
+  opacity: 0.9;
+}
+
+.debug-pill {
+  background: var(--xmas-gold);
+}
+
+/* ==========================================================================
+   COMPONENTES DE BOTONES Y TARJETAS ESTILO STICKER TROQUELADO
+   ========================================================================== */
+
+.btn-sticker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  min-height: 52px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--paper-white);
+  background: linear-gradient(180deg, var(--xmas-red-light) 0%, var(--xmas-red) 100%);
+  border: 3.5px solid var(--ink);
+  box-shadow:
+    0 0 0 3.5px var(--paper-white),
+    0 5px 0 var(--ink),
+    0 10px 20px rgba(24, 34, 48, 0.28);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+  transition:
+    transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.14s ease,
+    filter 0.15s ease;
+}
+
+.btn-sticker::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 14px;
+  right: 14px;
+  height: 32%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0));
+  pointer-events: none;
+}
+
+.btn-sticker:active {
+  transform: translateY(4px) scale(0.97);
+  box-shadow:
+    0 0 0 3.5px var(--paper-white),
+    0 1.5px 0 var(--ink),
+    0 4px 10px rgba(24, 34, 48, 0.22);
+}
+
+.btn-sticker.btn-green {
+  background: linear-gradient(180deg, var(--xmas-green-light) 0%, var(--xmas-green) 100%);
+}
+
+.btn-sticker.btn-gold {
+  color: var(--ink);
+  text-shadow: none;
+  background: linear-gradient(180deg, #ffe770 0%, var(--xmas-gold) 100%);
+}
+
+.btn-sticker.btn-secondary {
+  color: var(--ink);
+  text-shadow: none;
+  background: linear-gradient(180deg, #ffffff 0%, #e9f2fb 100%);
+}
+
+/* ==========================================================================
+   MODALES GLOBALES CONSISTENTES (INICIO DE NIVEL, VICTORIA, DERROTA, DEBUG)
+   ========================================================================== */
+
+#modal-root {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(11, 24, 48, 0.62);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  animation: backdropIn 0.22s ease both;
+}
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  background: var(--paper-cream);
+  border: 4.5px solid var(--ink);
+  border-radius: 28px;
+  padding: 28px 22px 22px;
+  text-align: center;
+  box-shadow:
+    0 0 0 5px var(--paper-white),
+    0 12px 0 rgba(24, 34, 48, 0.35),
+    0 22px 45px rgba(0, 0, 0, 0.45);
+  animation: modalPopIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Borde interno punteado estilo papelería navideña */
+.modal-card::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 2.5px dashed #e7c05a;
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.75) translateY(20px) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
+
+.modal-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--xmas-gold);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  margin-bottom: 10px;
+}
+
+.modal-badge.badge-win {
+  background: #aef2be;
+  color: #125224;
+}
+
+.modal-badge.badge-lose {
+  background: #ffd3d7;
+  color: #8f1622;
+}
+
+.modal-icon {
+  font-size: 2.8rem;
+  line-height: 1;
+  margin: 4px 0 10px;
+  filter: drop-shadow(0 4px 0 rgba(24, 34, 48, 0.16));
+  animation: floatGentle 2.4s ease-in-out infinite;
+}
+
+.modal-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.modal-text {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.modal-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.modal-actions .btn-sticker {
+  width: 100%;
+}
+
+/* ==========================================================================
+   HUD DE CORAZONES Y PÍLDORAS SUPERIORES COMPARTIDAS
+   ========================================================================== */
+
+.hud-bar {
+  position: absolute;
+  top: calc(12px + var(--safe-top));
+  left: calc(12px + var(--safe-left));
+  right: calc(66px + var(--safe-right));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hud-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  min-height: 42px;
+  background: var(--paper-cream);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 2.5px var(--paper-white),
+    0 4px 0 var(--ink),
+    0 6px 14px rgba(15, 28, 52, 0.25);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.hearts-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.heart-icon {
+  width: 28px;
+  height: 28px;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.heart-icon.heart-lost {
+  animation: heartPopLost 0.45s ease;
+}
+
+@keyframes heartPopLost {
+  0% { transform: scale(1.25); }
+  45% { transform: scale(0.7) rotate(-12deg); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   RIG ARTICULADO DE ALESS (MARIONETA PAPER-CRAFT 3 CAPAS + SOMBRA)
+   Evita PNGs estáticos: cuerpo, cabeza y gorro se mueven con vida propia
+   ========================================================================== */
+
+.aless-puppet {
+  position: relative;
+  width: 96px;
+  height: 138px;
+  pointer-events: none;
+  transform-origin: 50% 92%;
+}
+
+.aless-puppet__shadow {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 2%;
+  height: 13%;
+  border-radius: 50%;
+  background: rgba(20, 42, 74, 0.32);
+  filter: blur(2px);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.aless-puppet__inner {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 90%;
+  /* Contorno blanco troquelado unificado estilo sticker sobre las 3 piezas juntas */
+  filter:
+    drop-shadow(0 2.5px 0 #ffffff)
+    drop-shadow(0 -2.5px 0 #ffffff)
+    drop-shadow(2.5px 0 0 #ffffff)
+    drop-shadow(-2.5px 0 0 #ffffff)
+    drop-shadow(0 6px 8px rgba(18, 32, 56, 0.32));
+}
+
+/* Capa 1 (fondo): Cara sonriente bien visible encima de la bufanda, cabello detrás de hombros */
+.aless-puppet__head-wrap {
+  position: absolute;
+  left: 17%;
+  top: 13.5%;
+  width: 70%;
+  height: 41%;
+  z-index: 1;
+  transform-origin: 46% 85%;
+}
+
+.aless-puppet__head {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Capa 2 (medio): Cuerpo con abrigo navideño y bufanda verde */
+.aless-puppet__body {
+  position: absolute;
+  left: 9%;
+  bottom: 3%;
+  width: 82%;
+  height: 56%;
+  object-fit: contain;
+  z-index: 2;
+  transform-origin: 50% 85%;
+}
+
+/* Capa 3 (frente superior): Gorro navideño calzado arriba en la coronilla sin tapar frente ni lentes */
+.aless-puppet__hat {
+  position: absolute;
+  left: 16%;
+  top: -8.5%;
+  width: 60%;
+  height: 31%;
+  object-fit: contain;
+  z-index: 3;
+  transform-origin: 55% 88%;
+}
+
+/* Estado IDLE: respiración cálida + leve balanceo de cabeza y gorro */
+.aless-puppet.is-idle .aless-puppet__inner {
+  animation: puppetIdleBody 2.6s ease-in-out infinite;
+}
+
+.aless-puppet.is-idle .aless-puppet__head-wrap {
+  animation: puppetIdleHead 2.6s ease-in-out infinite;
+}
+
+.aless-puppet.is-idle .aless-puppet__hat {
+  animation: puppetIdleHat 2.6s ease-in-out infinite;
+}
+
+.aless-puppet.is-idle .aless-puppet__shadow {
+  animation: puppetIdleShadow 2.6s ease-in-out infinite;
+}
+
+/* Estado WALKING: pasitos alegres estilo Paper Mario */
+.aless-puppet.is-walking .aless-puppet__inner {
+  animation: puppetWalkStep 0.36s ease-in-out infinite;
+}
+
+.aless-puppet.is-walking .aless-puppet__head-wrap {
+  animation: puppetWalkHead 0.36s ease-in-out infinite;
+}
+
+.aless-puppet.is-walking .aless-puppet__hat {
+  animation: puppetWalkHat 0.36s ease-in-out infinite;
+}
+
+.aless-puppet.is-walking .aless-puppet__shadow {
+  animation: puppetWalkShadow 0.36s ease-in-out infinite;
+}
+
+/* Estado CELEBRATE: saltito feliz al llegar a un nodo */
+.aless-puppet.is-celebrating .aless-puppet__inner {
+  animation: puppetCelebrate 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 2;
+}
+
+@keyframes puppetIdleBody {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-3px) scale(1.015, 0.99); }
+}
+
+@keyframes puppetIdleHead {
+  0%, 100% { transform: rotate(-2deg) translateY(0); }
+  50% { transform: rotate(2.5deg) translateY(1px); }
+}
+
+@keyframes puppetIdleHat {
+  0%, 100% { transform: rotate(4deg) translateY(0); }
+  55% { transform: rotate(8deg) translateY(-1.5px); }
+}
+
+@keyframes puppetIdleShadow {
+  0%, 100% { transform: scale(1); opacity: 0.34; }
+  50% { transform: scale(0.92); opacity: 0.26; }
+}
+
+@keyframes puppetWalkStep {
+  0%   { transform: translateY(0) rotate(-6deg) scale(1.02, 0.96); }
+  25%  { transform: translateY(-10px) rotate(0deg) scale(0.98, 1.04); }
+  50%  { transform: translateY(0) rotate(6deg) scale(1.02, 0.96); }
+  75%  { transform: translateY(-10px) rotate(0deg) scale(0.98, 1.04); }
+  100% { transform: translateY(0) rotate(-6deg) scale(1.02, 0.96); }
+}
+
+@keyframes puppetWalkHead {
+  0%, 100% { transform: rotate(4deg) translateY(1px); }
+  50% { transform: rotate(-4deg) translateY(1px); }
+}
+
+@keyframes puppetWalkHat {
+  0%, 100% { transform: rotate(9deg) translateY(-2px); }
+  25%, 75% { transform: rotate(5deg) translateY(1px); }
+  50% { transform: rotate(2deg) translateY(-2px); }
+}
+
+@keyframes puppetWalkShadow {
+  0%, 50%, 100% { transform: scale(1.04); opacity: 0.35; }
+  25%, 75% { transform: scale(0.78); opacity: 0.2; }
+}
+
+@keyframes puppetCelebrate {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  35% { transform: translateY(-18px) scale(0.96, 1.06) rotate(4deg); }
+  70% { transform: translateY(-6px) scale(1.03, 0.97) rotate(-3deg); }
+}
+
+/* ==========================================================================
+   ANIMACIONES UTILITARIAS COMPARTIDAS
+   ========================================================================== */
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  15% { transform: translateX(-11px) rotate(-2.5deg); }
+  30% { transform: translateX(10px) rotate(2.5deg); }
+  45% { transform: translateX(-9px) rotate(-1.8deg); }
+  60% { transform: translateX(8px) rotate(1.8deg); }
+  75% { transform: translateX(-5px) rotate(-0.8deg); }
+  90% { transform: translateX(4px) rotate(0.8deg); }
+}
+
+.shake {
+  animation: shakeError 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+}
+
+@keyframes twinkleStar {
+  0%, 100% { opacity: 0.35; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.18) rotate(12deg); }
+}

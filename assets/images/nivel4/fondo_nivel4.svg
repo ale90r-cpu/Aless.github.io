@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+  <defs>
+    <linearGradient id="skyL4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#21559c"/>
+      <stop offset="55%" stop-color="#58a8f0"/>
+      <stop offset="100%" stop-color="#c4e6ff"/>
+    </linearGradient>
+    <linearGradient id="asphaltL4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4e5968"/>
+      <stop offset="100%" stop-color="#37404c"/>
+    </linearGradient>
+    <filter id="shL4" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="3" flood-color="#142238" flood-opacity="0.24"/>
+    </filter>
+
+    <!-- Reusable Neighborhood Christmas House -->
+    <g id="houseL4" filter="url(#shL4)">
+      <rect x="-75" y="-115" width="150" height="115" rx="6" fill="#f5d9a8" stroke="#182230" stroke-width="5"/>
+      <polygon points="0,-195 -92,-110 92,-110" fill="#d63a49" stroke="#182230" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M0,-195 L-92,-110 Q-65,-96 -38,-112 Q-12,-96 15,-112 Q45,-96 92,-110 Z" fill="#ffffff" stroke="#182230" stroke-width="4"/>
+      <rect x="-52" y="-82" width="34" height="34" rx="5" fill="#ffe873" stroke="#182230" stroke-width="4"/>
+      <rect x="18"  y="-82" width="34" height="34" rx="5" fill="#ffe873" stroke="#182230" stroke-width="4"/>
+      <path d="M-18,0 L-18,-44 C-18,-56 18,-56 18,-44 L18,0 Z" fill="#8b522c" stroke="#182230" stroke-width="4"/>
+      <circle cx="0" cy="-28" r="9" fill="#2ea44f" stroke="#182230" stroke-width="3"/>
+    </g>
+
+    <!-- Christmas Street Lamp -->
+    <g id="lampL4" filter="url(#shL4)">
+      <rect x="-6" y="-195" width="12" height="195" fill="#27364a" stroke="#182230" stroke-width="4"/>
+      <rect x="-18" y="-14" width="36" height="14" rx="4" fill="#27364a" stroke="#182230" stroke-width="4"/>
+      <circle cx="0" cy="-212" r="24" fill="#fff4a3" stroke="#182230" stroke-width="4.5"/>
+      <circle cx="0" cy="-212" r="36" fill="#fff4a3" opacity="0.25"/>
+      <!-- Red Bow -->
+      <path d="M0,-175 L-18,-185 L-14,-166 Z M0,-175 L18,-185 L14,-166 Z" fill="#e63946" stroke="#182230" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <!-- 1. SKY -->
+  <rect x="0" y="0" width="900" height="920" fill="url(#skyL4)"/>
+
+  <!-- Clouds & Snowflakes -->
+  <g fill="#ffffff" stroke="#284c75" stroke-width="4" filter="url(#shL4)">
+    <path d="M125,260 C100,260 95,232 122,226 C126,202 158,194 176,210 C192,190 232,194 240,222 C264,224 270,260 242,260 Z"/>
+    <path d="M615,215 C592,215 588,190 612,184 C616,162 645,156 662,170 C676,152 714,156 720,182 C742,184 748,215 722,215 Z"/>
+  </g>
+
+  <!-- Distant Snowy Hills -->
+  <path d="M-20,860 Q220,700 460,795 Q700,690 920,820 L920,940 L-20,940 Z" fill="#dceeff" stroke="#284c75" stroke-width="4.5"/>
+
+  <!-- Festive Neighborhood Houses & Pines along Back Sidewalk -->
+  <use href="#houseL4" transform="translate(155, 865) scale(0.95)"/>
+  <use href="#houseL4" transform="translate(520, 865) scale(0.85)"/>
+  <use href="#houseL4" transform="translate(805, 865) scale(0.92)"/>
+
+  <!-- Street Lamps & Hanging Christmas Garland -->
+  <path d="M0,715 Q170,760 340,685 Q520,760 700,685 Q800,740 900,715" fill="none" stroke="#182230" stroke-width="4"/>
+  <g stroke="#182230" stroke-width="3">
+    <circle cx="95"  cy="734" r="8" fill="#ff4252"/>
+    <circle cx="210" cy="730" r="8" fill="#ffd43b"/>
+    <circle cx="430" cy="726" r="8" fill="#38d969"/>
+    <circle cx="575" cy="730" r="8" fill="#4cc3ff"/>
+    <circle cx="790" cy="722" r="8" fill="#ff4252"/>
+  </g>
+  <use href="#lampL4" transform="translate(340, 875)"/>
+  <use href="#lampL4" transform="translate(700, 875)"/>
+
+  <!-- 2. BACK SNOWY SIDEWALK CURB -->
+  <rect x="-10" y="865" width="920" height="60" fill="#eef7ff" stroke="#182230" stroke-width="5"/>
+  <rect x="-10" y="910" width="920" height="22" fill="#b7cde2" stroke="#182230" stroke-width="4.5"/>
+
+  <!-- 3. ASPHALT RUNNER STREET LANE (y: 932..1235) -->
+  <rect x="-10" y="932" width="920" height="305" fill="url(#asphaltL4)" stroke="#182230" stroke-width="5"/>
+  <!-- Dashed Yellow Road Center Line -->
+  <line x1="0" y1="1085" x2="900" y2="1085" stroke="#ffd43b" stroke-width="14" stroke-dasharray="62 46" stroke-linecap="round"/>
+
+  <!-- 4. FOREGROUND SNOWY CURB & TAP-TO-JUMP ZONE (y: 1235..1600) -->
+  <rect x="-10" y="1232" width="920" height="30" fill="#b7cde2" stroke="#182230" stroke-width="5"/>
+  <rect x="-10" y="1260" width="920" height="350" fill="#eef7ff" stroke="#182230" stroke-width="5"/>
+  <!-- Snowy foreground mounds -->
+  <path d="M-10,1485 Q220,1425 470,1490 Q710,1540 910,1465 L910,1610 L-10,1610 Z" fill="#d3e9fc" stroke="#7ea8cc" stroke-width="4"/>
+</svg>

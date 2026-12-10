@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+  <defs>
+    <!-- Sky Gradient -->
+    <linearGradient id="skyL2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e4d8c"/>
+      <stop offset="50%" stop-color="#4ba0ea"/>
+      <stop offset="100%" stop-color="#bce5ff"/>
+    </linearGradient>
+
+    <!-- Icy Canyon River Gradient -->
+    <linearGradient id="riverL2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69ccf5"/>
+      <stop offset="55%" stop-color="#3b9be0"/>
+      <stop offset="100%" stop-color="#1f6db8"/>
+    </linearGradient>
+
+    <!-- Lower UI Zone Backdrop -->
+    <linearGradient id="uiZoneL2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f6db8"/>
+      <stop offset="100%" stop-color="#163a6b"/>
+    </linearGradient>
+
+    <!-- Wood Plank Gradient -->
+    <linearGradient id="woodPlank" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d68c45"/>
+      <stop offset="100%" stop-color="#9e5b24"/>
+    </linearGradient>
+
+    <filter id="shL2" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#122640" flood-opacity="0.25"/>
+    </filter>
+
+    <g id="pineL2" filter="url(#shL2)">
+      <rect x="-10" y="-18" width="20" height="26" rx="3" fill="#8b522c" stroke="#182230" stroke-width="4"/>
+      <polygon points="0,-78 -44,-10 44,-10" fill="#2ea44f" stroke="#182230" stroke-width="4.5" stroke-linejoin="round"/>
+      <polygon points="0,-118 -34,-46 34,-46" fill="#42c763" stroke="#182230" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M0,-118 L-19,-76 Q-6,-68 0,-76 Q8,-68 19,-76 Z" fill="#ffffff" stroke="#182230" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="-14" cy="-28" r="6" fill="#ff4252" stroke="#182230" stroke-width="2.5"/>
+      <circle cx="15" cy="-24" r="6" fill="#ffd43b" stroke="#182230" stroke-width="2.5"/>
+    </g>
+
+    <g id="flakeL2" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.78">
+      <line x1="0" y1="-15" x2="0" y2="15"/>
+      <line x1="-13" y1="-7.5" x2="13" y2="7.5"/>
+      <line x1="-13" y1="7.5" x2="13" y2="-7.5"/>
+    </g>
+
+    <!-- Bridge Wooden Plank Segment (width 104px, centered) -->
+    <g id="bridgeSegment">
+      <rect x="0" y="0" width="96" height="28" rx="6" fill="url(#woodPlank)" stroke="#182230" stroke-width="4.5"/>
+      <!-- Snow dusting on top of plank -->
+      <path d="M4,2 Q24,10 48,4 Q72,11 92,2 L92,0 L4,0 Z" fill="#ffffff"/>
+      <line x1="32" y1="4" x2="32" y2="25" stroke="#7d4418" stroke-width="2.5" opacity="0.6"/>
+      <line x1="64" y1="4" x2="64" y2="25" stroke="#7d4418" stroke-width="2.5" opacity="0.6"/>
+    </g>
+  </defs>
+
+  <!-- 1. SKY -->
+  <rect x="0" y="0" width="900" height="820" fill="url(#skyL2)"/>
+
+  <!-- Snowflakes & Sparkles -->
+  <use href="#flakeL2" transform="translate(115, 165) scale(1.1)"/>
+  <use href="#flakeL2" transform="translate(460, 125) scale(0.95)"/>
+  <use href="#flakeL2" transform="translate(790, 175) scale(1.15)"/>
+  <use href="#flakeL2" transform="translate(275, 255) scale(0.75)"/>
+  <use href="#flakeL2" transform="translate(650, 245) scale(0.8)"/>
+
+  <!-- Fluffy Paper Clouds -->
+  <g filter="url(#shL2)">
+    <path d="M120,235 C98,235 92,208 118,202 C122,178 154,170 172,186 C188,166 228,170 236,198 C260,200 266,235 238,235 Z"
+          fill="#ffffff" stroke="#284c75" stroke-width="4"/>
+    <path d="M625,215 C605,215 600,190 623,185 C627,164 655,156 671,170 C685,152 722,156 729,182 C751,184 756,215 731,215 Z"
+          fill="#ffffff" stroke="#284c75" stroke-width="4"/>
+  </g>
+
+  <!-- Distant Snowy Mountains -->
+  <path d="M-20,560 L165,335 L360,560 Z" fill="#cbe7fb" stroke="#284c75" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M165,335 L120,390 Q145,402 165,388 Q185,402 210,390 Z" fill="#ffffff" stroke="#284c75" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <path d="M250,560 L465,295 L680,560 Z" fill="#d9effe" stroke="#284c75" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M465,295 L414,358 Q442,372 465,356 Q490,372 516,358 Z" fill="#ffffff" stroke="#284c75" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <path d="M555,560 L755,345 L930,560 Z" fill="#cbe7fb" stroke="#284c75" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M755,345 L712,394 Q734,405 755,392 Q776,405 798,394 Z" fill="#ffffff" stroke="#284c75" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- 2. ICY RIVER BELOW BRIDGE & LOWER UI BACKDROP -->
+  <rect x="0" y="640" width="900" height="300" fill="url(#riverL2)"/>
+  <rect x="0" y="930" width="900" height="670" fill="url(#uiZoneL2)"/>
+
+  <!-- River Horizon & Sparkles -->
+  <line x1="0" y1="640" x2="900" y2="640" stroke="#284c75" stroke-width="4"/>
+  <!-- Floating Ice Floes in River -->
+  <g stroke="#182230" stroke-width="3.5" fill="#e6f7ff">
+    <ellipse cx="260" cy="745" rx="58" ry="16"/>
+    <ellipse cx="475" cy="790" rx="72" ry="18"/>
+    <ellipse cx="670" cy="735" rx="52" ry="14"/>
+  </g>
+  <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.55">
+    <line x1="330" y1="705" x2="395" y2="705"/>
+    <line x1="530" y1="725" x2="585" y2="725"/>
+    <line x1="215" y1="815" x2="290" y2="815"/>
+    <line x1="605" y1="820" x2="680" y2="820"/>
+  </g>
+
+  <!-- 3. LEFT START CLIFF & RIGHT FINISH CLIFF -->
+  <!-- Left Snowy Cliff -->
+  <g filter="url(#shL2)">
+    <path d="M-10,560 L125,560 Q145,560 150,595 L138,875 L-10,875 Z" fill="#82a6c9" stroke="#182230" stroke-width="5"/>
+    <path d="M-10,555 L132,555 Q150,555 148,582 Q125,596 100,584 Q70,598 40,586 Q15,596 -10,584 Z"
+          fill="#ffffff" stroke="#182230" stroke-width="4.5"/>
+  </g>
+  <use href="#pineL2" transform="translate(52, 558) scale(0.95)"/>
+
+  <!-- Right Snowy Cliff (Finish Shore!) -->
+  <g filter="url(#shL2)">
+    <path d="M910,560 L775,560 Q755,560 750,595 L762,875 L910,875 Z" fill="#82a6c9" stroke="#182230" stroke-width="5"/>
+    <path d="M910,555 L768,555 Q750,555 752,582 Q775,596 800,584 Q830,598 860,586 Q885,596 910,584 Z"
+          fill="#ffffff" stroke="#182230" stroke-width="4.5"/>
+  </g>
+  <use href="#pineL2" transform="translate(855, 558) scale(0.92)"/>
+
+  <!-- Festive Finish Flag / Star Post on Right Cliff -->
+  <g transform="translate(808, 558)" filter="url(#shL2)">
+    <rect x="-7" y="-125" width="14" height="125" rx="4" fill="#d63a49" stroke="#182230" stroke-width="4"/>
+    <line x1="-5" y1="-100" x2="5" y2="-100" stroke="#ffffff" stroke-width="6"/>
+    <line x1="-5" y1="-70" x2="5" y2="-70" stroke="#ffffff" stroke-width="6"/>
+    <line x1="-5" y1="-40" x2="5" y2="-40" stroke="#ffffff" stroke-width="6"/>
+    <polygon points="0,-158 8,-140 28,-140 12,-128 18,-108 0,-120 -18,-108 -12,-128 -28,-140 -8,-140"
+             fill="#ffe047" stroke="#182230" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 4. THE 6-SEGMENT SNOWY SUSPENSION BRIDGE (x: 140 .. 760, y: 562) -->
+  <!--
+    Exact X centers for the 6 segments (and Start/Finish):
+    Start cliff: x = 75
+    Tramo 1: x = 192
+    Tramo 2: x = 295
+    Tramo 3: x = 398
+    Tramo 4: x = 502
+    Tramo 5: x = 605
+    Tramo 6: x = 708
+    Finish cliff: x = 815
+  -->
+  <g filter="url(#shL2)">
+    <!-- Back Suspension Rope Cable + Festive Lights -->
+    <path d="M135,480 Q450,565 765,480" fill="none" stroke="#182230" stroke-width="11" stroke-linecap="round"/>
+    <path d="M135,480 Q450,565 765,480" fill="none" stroke="#f2c166" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Vertical Support Ropes -->
+    <g stroke="#182230" stroke-width="4">
+      <line x1="192" y1="504" x2="192" y2="564"/>
+      <line x1="295" y1="521" x2="295" y2="564"/>
+      <line x1="398" y1="529" x2="398" y2="564"/>
+      <line x1="502" y1="529" x2="502" y2="564"/>
+      <line x1="605" y1="521" x2="605" y2="564"/>
+      <line x1="708" y1="504" x2="708" y2="564"/>
+    </g>
+
+    <!-- Glowing Christmas Bulbs along the Bridge Cable -->
+    <g stroke="#182230" stroke-width="3">
+      <circle cx="192" cy="503" r="9" fill="#ff4252"/>
+      <circle cx="295" cy="520" r="9" fill="#ffd43b"/>
+      <circle cx="398" cy="528" r="9" fill="#38d969"/>
+      <circle cx="502" cy="528" r="9" fill="#4cc3ff"/>
+      <circle cx="605" cy="520" r="9" fill="#ff4252"/>
+      <circle cx="708" cy="503" r="9" fill="#ffd43b"/>
+    </g>
+
+    <!-- Bridge End Wooden Posts -->
+    <rect x="122" y="468" width="24" height="108" rx="5" fill="#9e5b24" stroke="#182230" stroke-width="4.5"/>
+    <path d="M118,472 Q134,458 150,472 Q142,482 134,478 Q126,482 118,472 Z" fill="#ffffff" stroke="#182230" stroke-width="3.5"/>
+
+    <rect x="754" y="468" width="24" height="108" rx="5" fill="#9e5b24" stroke="#182230" stroke-width="4.5"/>
+    <path d="M750,472 Q766,458 782,472 Q774,482 766,478 Q758,482 750,472 Z" fill="#ffffff" stroke="#182230" stroke-width="3.5"/>
+
+    <!-- 6 Distinct Bridge Plank Segments -->
+    <use href="#bridgeSegment" x="144" y="560"/>
+    <use href="#bridgeSegment" x="247" y="560"/>
+    <use href="#bridgeSegment" x="350" y="560"/>
+    <use href="#bridgeSegment" x="454" y="560"/>
+    <use href="#bridgeSegment" x="557" y="560"/>
+    <use href="#bridgeSegment" x="660" y="560"/>
+  </g>
+
+  <!-- 5. CLEAN SNOWY DIVIDER WAVE FOR LOWER TRIVIA UI PANEL -->
+  <path d="M-10,875 Q225,840 450,865 Q675,890 910,855 L910,1610 L-10,1610 Z"
+        fill="#163a6b" stroke="#ffffff" stroke-width="6"/>
+</svg>

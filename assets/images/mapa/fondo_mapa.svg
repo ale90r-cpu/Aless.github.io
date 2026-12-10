@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+  <defs>
+    <!-- Winter Sky Gradient -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b3f7a"/>
+      <stop offset="45%" stop-color="#3a86d8"/>
+      <stop offset="100%" stop-color="#9ad6fa"/>
+    </linearGradient>
+
+    <!-- Snow Ground Gradient -->
+    <linearGradient id="snowBase" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf6ff"/>
+      <stop offset="50%" stop-color="#f7fbff"/>
+      <stop offset="100%" stop-color="#dceeff"/>
+    </linearGradient>
+
+    <!-- Hill Gradients -->
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cbe7fb"/>
+      <stop offset="100%" stop-color="#9dc9eb"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d8ecfc"/>
+    </linearGradient>
+
+    <!-- Mario Golden Brick Path Gradient -->
+    <linearGradient id="pathFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f4b942"/>
+      <stop offset="50%" stop-color="#ffd56b"/>
+      <stop offset="100%" stop-color="#e59e2d"/>
+    </linearGradient>
+
+    <!-- Ice Pond Gradient -->
+    <linearGradient id="pondGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a8ecff"/>
+      <stop offset="55%" stop-color="#69ccf5"/>
+      <stop offset="100%" stop-color="#48a8de"/>
+    </linearGradient>
+
+    <!-- Pine Tree Greens -->
+    <linearGradient id="pineDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2ea44f"/>
+      <stop offset="100%" stop-color="#1c7436"/>
+    </linearGradient>
+    <linearGradient id="pineLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#42c763"/>
+      <stop offset="100%" stop-color="#248f42"/>
+    </linearGradient>
+
+    <!-- Warm Top Glow for Final Plaza -->
+    <radialGradient id="plazaGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#ffe17d" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffe17d" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Subtle Paper Drop Shadow -->
+    <filter id="paperShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#1a3456" flood-opacity="0.22"/>
+    </filter>
+
+    <!-- Reusable Decorated Paper Pine Tree -->
+    <g id="pineTree" filter="url(#paperShadow)">
+      <!-- Ground Snow Shadow -->
+      <ellipse cx="0" cy="8" rx="46" ry="13" fill="#9cc4e4" opacity="0.55"/>
+      <!-- Trunk -->
+      <rect x="-13" y="-22" width="26" height="30" rx="4" fill="#8b522c" stroke="#182230" stroke-width="4.5"/>
+      <rect x="2" y="-20" width="9" height="26" fill="#6d3e1f"/>
+      <!-- Bottom Tier -->
+      <polygon points="0,-90 -56,-14 56,-14" fill="url(#pineDark)" stroke="#182230" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="0,-90 0,-14 56,-14" fill="#186630" opacity="0.22"/>
+      <!-- Middle Tier -->
+      <polygon points="0,-135 -46,-58 46,-58" fill="url(#pineLight)" stroke="#182230" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="0,-135 0,-58 46,-58" fill="#186630" opacity="0.2"/>
+      <!-- Top Tier -->
+      <polygon points="0,-176 -34,-104 34,-104" fill="#4fd46e" stroke="#182230" stroke-width="5" stroke-linejoin="round"/>
+      <!-- Snow Cap on Top -->
+      <path d="M0,-176 L-18,-138 Q-6,-130 0,-136 Q9,-128 18,-138 Z" fill="#ffffff" stroke="#182230" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Ornaments -->
+      <circle cx="-24" cy="-34" r="8.5" fill="#ff4252" stroke="#182230" stroke-width="3"/>
+      <circle cx="20" cy="-30" r="8.5" fill="#ffd43b" stroke="#182230" stroke-width="3"/>
+      <circle cx="-12" cy="-76" r="8" fill="#4cc3ff" stroke="#182230" stroke-width="3"/>
+      <circle cx="22" cy="-72" r="8" fill="#ff66b2" stroke="#182230" stroke-width="3"/>
+      <circle cx="-4" cy="-116" r="7.5" fill="#ffd43b" stroke="#182230" stroke-width="3"/>
+      <!-- Star Topper -->
+      <polygon points="0,-196 5,-184 18,-184 8,-176 12,-164 0,-172 -12,-164 -8,-176 -18,-184 -5,-184"
+               fill="#ffe047" stroke="#182230" stroke-width="3.5" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Reusable Small Snowy Pine (unadorned) -->
+    <g id="snowPine" filter="url(#paperShadow)">
+      <ellipse cx="0" cy="6" rx="34" ry="10" fill="#9cc4e4" opacity="0.5"/>
+      <rect x="-9" y="-16" width="18" height="22" rx="3" fill="#8b522c" stroke="#182230" stroke-width="4"/>
+      <polygon points="0,-74 -40,-10 40,-10" fill="#2c9253" stroke="#182230" stroke-width="4.5" stroke-linejoin="round"/>
+      <polygon points="0,-116 -32,-46 32,-46" fill="#3bb067" stroke="#182230" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M0,-116 L-19,-74 Q-6,-66 0,-74 Q8,-66 19,-74 Z" fill="#ffffff" stroke="#182230" stroke-width="3.5" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Reusable Paper Snowflake -->
+    <g id="snowflake" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.88">
+      <line x1="0" y1="-18" x2="0" y2="18"/>
+      <line x1="-16" y1="-9" x2="16" y2="9"/>
+      <line x1="-16" y1="9" x2="16" y2="-9"/>
+      <polyline points="-5,-13 0,-9 5,-13" fill="none"/>
+      <polyline points="-5,13 0,9 5,13" fill="none"/>
+      <polyline points="-13,-3 -8,-5 -10,-10" fill="none"/>
+      <polyline points="13,3 8,5 10,10" fill="none"/>
+    </g>
+
+    <!-- Reusable 4-point Sparkle -->
+    <path id="sparkle" d="M0,-14 Q2,-2 14,0 Q2,2 0,14 Q-2,2 -14,0 Q-2,-2 0,-14 Z" fill="#fff199"/>
+
+    <!-- Reusable Candy Cane -->
+    <g id="candyCane" filter="url(#paperShadow)">
+      <path d="M0,0 L0,-46 C0,-64 26,-64 26,-46" fill="none" stroke="#182230" stroke-width="18" stroke-linecap="round"/>
+      <path d="M0,0 L0,-46 C0,-64 26,-64 26,-46" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+      <path d="M0,0 L0,-46 C0,-64 26,-64 26,-46" fill="none" stroke="#eb3446" stroke-width="11" stroke-dasharray="9 9" stroke-linecap="butt"/>
+    </g>
+
+    <!-- Reusable Wrapped Gift Box -->
+    <g id="giftSmall" filter="url(#paperShadow)">
+      <ellipse cx="0" cy="6" rx="28" ry="8" fill="#9cc4e4" opacity="0.5"/>
+      <rect x="-24" y="-34" width="48" height="38" rx="5" fill="#e63946" stroke="#182230" stroke-width="4"/>
+      <rect x="-28" y="-44" width="56" height="14" rx="4" fill="#ff4d5a" stroke="#182230" stroke-width="4"/>
+      <rect x="-6" y="-44" width="12" height="48" fill="#ffd43b" stroke="#182230" stroke-width="3.5"/>
+      <ellipse cx="-10" cy="-50" rx="11" ry="7" transform="rotate(-20 -10 -50)" fill="#ffd43b" stroke="#182230" stroke-width="3.5"/>
+      <ellipse cx="10" cy="-50" rx="11" ry="7" transform="rotate(20 10 -50)" fill="#ffd43b" stroke="#182230" stroke-width="3.5"/>
+    </g>
+  </defs>
+
+  <!-- 1. SKY BACKGROUND (Top Section) -->
+  <rect x="0" y="0" width="900" height="420" fill="url(#skyGrad)"/>
+
+  <!-- Festive Paper Stars & Snowflakes in Sky -->
+  <use href="#snowflake" transform="translate(115, 78) scale(1.15)"/>
+  <use href="#snowflake" transform="translate(785, 86) scale(1.25)"/>
+  <use href="#snowflake" transform="translate(260, 145) scale(0.75)"/>
+  <use href="#snowflake" transform="translate(650, 130) scale(0.8)"/>
+  <use href="#sparkle" transform="translate(195, 58) scale(0.85)"/>
+  <use href="#sparkle" transform="translate(705, 56) scale(0.95)"/>
+  <use href="#sparkle" transform="translate(360, 68) scale(0.7)"/>
+  <use href="#sparkle" transform="translate(555, 74) scale(0.75)"/>
+  <circle cx="90" cy="160" r="4" fill="#ffffff" opacity="0.8"/>
+  <circle cx="820" cy="175" r="4.5" fill="#ffffff" opacity="0.8"/>
+  <circle cx="450" cy="44" r="5" fill="#fff4b8" opacity="0.9"/>
+
+  <!-- Distant Paper Mountains -->
+  <path d="M-20,330 L130,175 L285,330 Z" fill="url(#hillFar)" stroke="#234163" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M130,175 L96,214 Q118,224 130,213 Q145,223 164,214 Z" fill="#ffffff" stroke="#234163" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <path d="M600,330 L765,165 L930,330 Z" fill="url(#hillFar)" stroke="#234163" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M765,165 L728,206 Q750,216 765,205 Q782,216 802,206 Z" fill="#ffffff" stroke="#234163" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Soft Rolling Snowy Horizon Hills -->
+  <path d="M-20,330 Q180,235 450,275 Q720,230 920,320 L920,1620 L-20,1620 Z" fill="url(#snowBase)" stroke="#234163" stroke-width="5"/>
+
+  <!-- Layered Snowy Contour Bands (Pop-up diorama depth) -->
+  <path d="M-20,540 Q220,470 460,520 Q710,565 920,490 L920,1620 L-20,1620 Z" fill="#eef7ff" stroke="#7ea8cc" stroke-width="3.5"/>
+  <path d="M-20,840 Q250,910 510,835 Q760,775 920,860 L920,1620 L-20,1620 Z" fill="#f7fbff" stroke="#7ea8cc" stroke-width="3.5"/>
+  <path d="M-20,1180 Q210,1120 470,1190 Q730,1245 920,1155 L920,1620 L-20,1620 Z" fill="#e8f4fe" stroke="#7ea8cc" stroke-width="3.5"/>
+  <path d="M-20,1455 Q240,1400 480,1465 Q740,1510 920,1430 L920,1620 L-20,1620 Z" fill="#dceeff" stroke="#7ea8cc" stroke-width="3.5"/>
+
+  <!-- 2. FROZEN ICE POND (Left-Mid Scenery) -->
+  <g transform="translate(155, 765)" filter="url(#paperShadow)">
+    <ellipse cx="0" cy="0" rx="115" ry="54" fill="#ffffff" stroke="#234163" stroke-width="5"/>
+    <ellipse cx="0" cy="3" rx="98" ry="42" fill="url(#pondGrad)" stroke="#234163" stroke-width="4"/>
+    <!-- Ice shine diagonal streaks -->
+    <path d="M-52,-14 L-12,-28 M-44,8 L18,-18 M12,18 L54,2" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.65"/>
+  </g>
+
+  <!-- 3. COZY PAPER CHRISTMAS COTTAGE (Right-Upper Scenery) -->
+  <g transform="translate(765, 510)" filter="url(#paperShadow)">
+    <ellipse cx="0" cy="54" rx="88" ry="20" fill="#9cc4e4" opacity="0.55"/>
+    <!-- Chimney -->
+    <rect x="26" y="-88" width="24" height="44" rx="3" fill="#c94b4b" stroke="#182230" stroke-width="4.5"/>
+    <path d="M22,-88 Q38,-100 54,-88 Q54,-78 44,-80 Q36,-72 26,-80 Z" fill="#ffffff" stroke="#182230" stroke-width="3.5"/>
+    <!-- House Wall -->
+    <rect x="-62" y="-20" width="124" height="74" rx="6" fill="#d98a4e" stroke="#182230" stroke-width="5"/>
+    <!-- Wooden horizontal planks -->
+    <line x1="-60" y1="0" x2="60" y2="0" stroke="#b56c35" stroke-width="3"/>
+    <line x1="-60" y1="22" x2="60" y2="22" stroke="#b56c35" stroke-width="3"/>
+    <!-- Door -->
+    <path d="M-16,54 L-16,12 C-16,-2 16,-2 16,12 L16,54 Z" fill="#854224" stroke="#182230" stroke-width="4.5"/>
+    <circle cx="8" cy="30" r="3.5" fill="#ffd43b"/>
+    <!-- Warm Glowing Windows -->
+    <rect x="-48" y="4" width="22" height="22" rx="4" fill="#ffe873" stroke="#182230" stroke-width="4"/>
+    <line x1="-37" y1="4" x2="-37" y2="26" stroke="#182230" stroke-width="3"/>
+    <line x1="-48" y1="15" x2="-26" y2="15" stroke="#182230" stroke-width="3"/>
+    <rect x="26" y="4" width="22" height="22" rx="4" fill="#ffe873" stroke="#182230" stroke-width="4"/>
+    <line x1="37" y1="4" x2="37" y2="26" stroke="#182230" stroke-width="3"/>
+    <line x1="26" y1="15" x2="48" y2="15" stroke="#182230" stroke-width="3"/>
+    <!-- Pitched Snow Roof -->
+    <polygon points="0,-90 -78,-14 78,-14" fill="#d63a49" stroke="#182230" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M0,-90 L-78,-14 Q-58,-4 -40,-16 Q-20,-2 0,-15 Q20,-2 40,-16 Q58,-4 78,-14 Z"
+          fill="#ffffff" stroke="#182230" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Tiny Wreath -->
+    <circle cx="0" cy="-38" r="11" fill="#2ea44f" stroke="#182230" stroke-width="3.5"/>
+    <circle cx="0" cy="-38" r="4" fill="#d63a49"/>
+  </g>
+
+  <!-- 4. MAGICAL TOP PLAZA GLOW (for Final Node #7 at (450, 265)) -->
+  <circle cx="450" cy="265" r="165" fill="url(#plazaGlow)"/>
+
+  <!-- 5. WINDING MARIO DS GOLDEN BRICK PATH (7 clear stops from bottom to top) -->
+  <!--
+    Recommended exact node coordinates (x, y) on 900x1600 canvas:
+    Nivel 1: (450, 1440)
+    Nivel 2: (240, 1255)
+    Nivel 3: (655, 1085)
+    Nivel 4: (255, 910)
+    Nivel 5: (645, 720)
+    Nivel 6: (290, 525)
+    Nodo Final (7): (450, 270)
+  -->
+  <g filter="url(#paperShadow)">
+    <!-- Outer dark ink outline of path -->
+    <path id="windingPath"
+          d="M 450,1545
+             C 450,1475 450,1455 450,1440
+             C 450,1360 240,1350 240,1255
+             C 240,1155 655,1180 655,1085
+             C 655,990 255,1005 255,910
+             C 255,810 645,820 645,720
+             C 645,620 290,625 290,525
+             C 290,415 450,390 450,270"
+          fill="none" stroke="#182230" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- White paper edge trim along path -->
+    <path d="M 450,1545
+             C 450,1475 450,1455 450,1440
+             C 450,1360 240,1350 240,1255
+             C 240,1155 655,1180 655,1085
+             C 655,990 255,1005 255,910
+             C 255,810 645,820 645,720
+             C 645,620 290,625 290,525
+             C 290,415 450,390 450,270"
+          fill="none" stroke="#d98c24" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Warm golden cobblestone interior -->
+    <path d="M 450,1545
+             C 450,1475 450,1455 450,1440
+             C 450,1360 240,1350 240,1255
+             C 240,1155 655,1180 655,1085
+             C 655,990 255,1005 255,910
+             C 255,810 645,820 645,720
+             C 645,620 290,625 290,525
+             C 290,415 450,390 450,270"
+          fill="none" stroke="#ffd466" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Dashed brick stone stepping markings -->
+    <path d="M 450,1545
+             C 450,1475 450,1455 450,1440
+             C 450,1360 240,1350 240,1255
+             C 240,1155 655,1180 655,1085
+             C 655,990 255,1005 255,910
+             C 255,810 645,820 645,720
+             C 645,620 290,625 290,525
+             C 290,415 450,390 450,270"
+          fill="none" stroke="#e59e2d" stroke-width="58" stroke-dasharray="18 22" stroke-linecap="butt" opacity="0.55"/>
+
+    <!-- Special Circular Summit Plaza at Stop 7 (450, 270) -->
+    <ellipse cx="450" cy="272" rx="92" ry="52" fill="#d98c24" stroke="#182230" stroke-width="6"/>
+    <ellipse cx="450" cy="268" rx="80" ry="43" fill="#ffe078" stroke="#c87b16" stroke-width="3"/>
+    <ellipse cx="450" cy="268" rx="64" ry="33" fill="none" stroke="#fff6cc" stroke-width="3.5" stroke-dasharray="10 8"/>
+  </g>
+
+  <!-- Subtle Clean Stepping Pads at Stops 1..6 (No numbers/icons, pure platform rings!) -->
+  <g stroke="#182230" stroke-width="4.5">
+    <ellipse cx="450" cy="1440" rx="52" ry="27" fill="#fff4c2"/>
+    <ellipse cx="240" cy="1255" rx="52" ry="27" fill="#fff4c2"/>
+    <ellipse cx="655" cy="1085" rx="52" ry="27" fill="#fff4c2"/>
+    <ellipse cx="255" cy="910"  rx="52" ry="27" fill="#fff4c2"/>
+    <ellipse cx="645" cy="720"  rx="52" ry="27" fill="#fff4c2"/>
+    <ellipse cx="290" cy="525"  rx="52" ry="27" fill="#fff4c2"/>
+  </g>
+
+  <!-- 6. CHRISTMAS PAPER PINE TREES & PROPS ALONG THE EDGES -->
+  <!-- Top Summit Flanking Pines -->
+  <use href="#snowPine" transform="translate(210, 330) scale(0.88)"/>
+  <use href="#pineTree" transform="translate(110, 380) scale(0.95)"/>
+  <use href="#snowPine" transform="translate(690, 330) scale(0.88)"/>
+  <use href="#pineTree" transform="translate(795, 375) scale(0.95)"/>
+
+  <!-- Upper-Mid Scenery -->
+  <use href="#candyCane" transform="translate(135, 565) rotate(-14)"/>
+  <use href="#pineTree" transform="translate(92, 620) scale(0.92)"/>
+  <use href="#giftSmall" transform="translate(650, 565) scale(0.88)"/>
+  <use href="#snowPine" transform="translate(815, 735) scale(0.95)"/>
+
+  <!-- Lower-Mid Scenery -->
+  <use href="#pineTree" transform="translate(785, 960) scale(1.02)"/>
+  <use href="#candyCane" transform="translate(825, 1105) rotate(12) scale(0.95)"/>
+  <use href="#snowPine" transform="translate(105, 1080) scale(0.96)"/>
+  <use href="#giftSmall" transform="translate(145, 1120) scale(0.85)"/>
+
+  <!-- Bottom Flanking Scenery -->
+  <use href="#pineTree" transform="translate(105, 1465) scale(1.12)"/>
+  <use href="#snowPine" transform="translate(230, 1525) scale(0.85)"/>
+  <use href="#pineTree" transform="translate(785, 1435) scale(1.12)"/>
+  <use href="#giftSmall" transform="translate(670, 1495) scale(1.0)"/>
+  <use href="#candyCane" transform="translate(615, 1500) rotate(-12) scale(0.95)"/>
+
+  <!-- Extra Snowflakes drifting softly across scene -->
+  <use href="#snowflake" transform="translate(455, 395) scale(0.55)" opacity="0.5"/>
+  <use href="#snowflake" transform="translate(485, 860) scale(0.55)" opacity="0.45"/>
+  <use href="#snowflake" transform="translate(450, 1220) scale(0.55)" opacity="0.45"/>
+</svg>

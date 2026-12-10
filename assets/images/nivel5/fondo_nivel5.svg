@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1600" width="900" height="1600">
+  <defs>
+    <linearGradient id="skyL5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b7de9"/>
+      <stop offset="55%" stop-color="#76c2ff"/>
+      <stop offset="100%" stop-color="#d7f0ff"/>
+    </linearGradient>
+    <linearGradient id="panelL5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b3f73"/>
+      <stop offset="100%" stop-color="#11284a"/>
+    </linearGradient>
+    <filter id="shL5" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#142238" flood-opacity="0.22"/>
+    </filter>
+    <g id="pineL5" filter="url(#shL5)">
+      <rect x="-10" y="-18" width="20" height="24" rx="3" fill="#8b522c" stroke="#182230" stroke-width="4"/>
+      <polygon points="0,-78 -44,-10 44,-10" fill="#2ea44f" stroke="#182230" stroke-width="4.5" stroke-linejoin="round"/>
+      <polygon points="0,-118 -34,-46 34,-46" fill="#42c763" stroke="#182230" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M0,-118 L-19,-76 Q-6,-68 0,-76 Q8,-68 19,-76 Z" fill="#ffffff" stroke="#182230" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="-14" cy="-28" r="6" fill="#ff4252" stroke="#182230" stroke-width="2.5"/>
+      <circle cx="15" cy="-24" r="6" fill="#ffd43b" stroke="#182230" stroke-width="2.5"/>
+    </g>
+  </defs>
+
+  <!-- Sky -->
+  <rect x="0" y="0" width="900" height="760" fill="url(#skyL5)"/>
+
+  <!-- Cheeky Paper Mario Winter Sun (top-right, threatens to melt the snowman!) -->
+  <g transform="translate(775, 190)" filter="url(#shL5)">
+    <g stroke="#ffd43b" stroke-width="10" stroke-linecap="round">
+      <line x1="0" y1="-82" x2="0" y2="-62"/>
+      <line x1="0" y1="62"  x2="0" y2="82"/>
+      <line x1="-82" y1="0" x2="-62" y2="0"/>
+      <line x1="62"  y1="0" x2="82"  y2="0"/>
+      <line x1="-58" y1="-58" x2="-44" y2="-44"/>
+      <line x1="44"  y1="44"  x2="58"  y2="58"/>
+      <line x1="58"  y1="-58" x2="44"  y2="-44"/>
+      <line x1="-44" y1="44"  x2="-58" y2="58"/>
+    </g>
+    <circle cx="0" cy="0" r="48" fill="#ffe047" stroke="#182230" stroke-width="5"/>
+    <ellipse cx="-12" cy="-4" rx="4" ry="8" fill="#182230"/>
+    <ellipse cx="12"  cy="-4" rx="4" ry="8" fill="#182230"/>
+    <path d="M-12,14 Q0,24 12,14" fill="none" stroke="#182230" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Fluffy Paper Cloud -->
+  <path d="M120,230 C95,230 90,202 116,196 C120,172 152,164 170,180 C186,160 226,164 234,192 C258,194 264,230 236,230 Z"
+        fill="#ffffff" stroke="#284c75" stroke-width="4" filter="url(#shL5)"/>
+
+  <!-- Snowy Background Hills -->
+  <path d="M-20,620 Q230,500 460,575 Q690,490 920,605 L920,780 L-20,780 Z"
+        fill="#dceeff" stroke="#284c75" stroke-width="4.5"/>
+
+  <!-- Framing Pines Left & Right -->
+  <use href="#pineL5" transform="translate(95, 625) scale(1.05)"/>
+  <use href="#pineL5" transform="translate(805, 625) scale(1.05)"/>
+
+  <!-- Clean Snow Stage for Snowman -->
+  <path d="M-20,655 Q230,615 450,640 Q680,665 920,625 L920,780 L-20,780 Z"
+        fill="#ffffff" stroke="#182230" stroke-width="5"/>
+
+  <!-- Lower Deep-Blue Paper UI Panel for Phrase + A-Z Keyboard -->
+  <path d="M-10,730 Q225,705 450,722 Q675,740 910,715 L910,1610 L-10,1610 Z"
+        fill="url(#panelL5)" stroke="#ffffff" stroke-width="6"/>
+</svg>

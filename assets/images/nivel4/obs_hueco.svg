@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <defs>
+    <filter id="stickerHueco" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="expanded"/>
+      <feFlood flood-color="#ffffff" result="white"/>
+      <feComposite in="white" in2="expanded" operator="in" result="whiteBorder"/>
+      <feDropShadow in="whiteBorder" dx="0" dy="5" stdDeviation="3" flood-color="#142238" flood-opacity="0.28" result="shadowedBorder"/>
+      <feMerge>
+        <feMergeNode in="shadowedBorder"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#stickerHueco)">
+    <!-- Outer cracked asphalt rim -->
+    <ellipse cx="150" cy="128" rx="112" ry="42" fill="#2c3440" stroke="#182230" stroke-width="7"/>
+    <!-- Deep pothole interior -->
+    <ellipse cx="150" cy="134" rx="92" ry="30" fill="#131820"/>
+    <!-- Water puddle inside pothole -->
+    <ellipse cx="148" cy="144" rx="68" ry="18" fill="#3a86d8" stroke="#182230" stroke-width="4"/>
+    <path d="M108,142 L145,142 M155,148 L186,148" stroke="#a8ecff" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Jagged cartoon road cracks -->
+    <path d="M44,122 L24,114 M68,96 L56,82 M242,102 L262,92 M254,138 L276,144" stroke="#182230" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Cute Tiny Traffic Cone Warning on Right Edge -->
+    <g transform="translate(242, 102)">
+      <ellipse cx="0" cy="24" rx="28" ry="10" fill="#ff6b2b" stroke="#182230" stroke-width="5"/>
+      <polygon points="0,-46 -22,22 22,22" fill="#ff6b2b" stroke="#182230" stroke-width="5.5" stroke-linejoin="round"/>
+      <polygon points="-9,-18 9,-18 14,-2 -14,-2" fill="#ffffff" stroke="#182230" stroke-width="3.5"/>
+    </g>
+  </g>
+</svg>

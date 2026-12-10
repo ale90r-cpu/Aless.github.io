@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 460" width="380" height="460">
+  <defs>
+    <filter id="stickerGym" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="expanded"/>
+      <feFlood flood-color="#ffffff" result="white"/>
+      <feComposite in="white" in2="expanded" operator="in" result="whiteBorder"/>
+      <feDropShadow in="whiteBorder" dx="0" dy="6" stdDeviation="4" flood-color="#142238" flood-opacity="0.3" result="shadowedBorder"/>
+      <feMerge>
+        <feMergeNode in="shadowedBorder"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#stickerGym)">
+    <!-- Building Main Body -->
+    <rect x="42" y="128" width="296" height="304" rx="14" fill="#2c3e50" stroke="#182230" stroke-width="7"/>
+    <!-- Brick/Accent Horizontal Stripes -->
+    <rect x="48" y="134" width="284" height="28" fill="#e63946"/>
+    <rect x="48" y="162" width="284" height="10" fill="#ffd43b"/>
+
+    <!-- Snow Cap on Roof -->
+    <path d="M30,130 Q30,104 60,106 L320,106 Q350,104 350,130 Q320,146 285,134 Q245,148 205,134 Q165,148 125,134 Q80,148 30,130 Z"
+          fill="#ffffff" stroke="#182230" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- Rooftop GYM Signboard + Barbell Icon -->
+    <rect x="82" y="42" width="216" height="72" rx="16" fill="#182230" stroke="#ffd43b" stroke-width="6"/>
+    <text x="190" y="95" text-anchor="middle" font-family="Segoe UI, Arial Black, sans-serif" font-weight="900" font-size="50" fill="#ffd43b" letter-spacing="4">GYM</text>
+
+    <!-- Cute Barbell on Top of Sign -->
+    <g transform="translate(190, 28)">
+      <line x1="-58" y1="0" x2="58" y2="0" stroke="#182230" stroke-width="10" stroke-linecap="round"/>
+      <line x1="-58" y1="0" x2="58" y2="0" stroke="#cfd8dc" stroke-width="4" stroke-linecap="round"/>
+      <rect x="-62" y="-14" width="14" height="28" rx="4" fill="#e63946" stroke="#182230" stroke-width="4"/>
+      <rect x="48"  y="-14" width="14" height="28" rx="4" fill="#e63946" stroke="#182230" stroke-width="4"/>
+    </g>
+
+    <!-- Glowing Warm Gym Windows -->
+    <rect x="64"  y="210" width="66" height="96" rx="8" fill="#ffe873" stroke="#182230" stroke-width="5"/>
+    <rect x="250" y="210" width="66" height="96" rx="8" fill="#ffe873" stroke="#182230" stroke-width="5"/>
+    <line x1="74" y1="226" x2="110" y2="288" stroke="#ffffff" stroke-width="6" opacity="0.55" stroke-linecap="round"/>
+    <line x1="260" y1="226" x2="296" y2="288" stroke="#ffffff" stroke-width="6" opacity="0.55" stroke-linecap="round"/>
+
+    <!-- Welcoming Glass Entrance Door -->
+    <rect x="142" y="246" width="96" height="186" rx="10" fill="#a8ecff" stroke="#182230" stroke-width="6"/>
+    <line x1="190" y1="246" x2="190" y2="432" stroke="#182230" stroke-width="5"/>
+    <circle cx="178" cy="346" r="5" fill="#ffd43b" stroke="#182230" stroke-width="2.5"/>
+    <circle cx="202" cy="346" r="5" fill="#ffd43b" stroke="#182230" stroke-width="2.5"/>
+
+    <!-- Christmas Wreath above Door -->
+    <circle cx="190" cy="212" r="24" fill="#2ea44f" stroke="#182230" stroke-width="5"/>
+    <circle cx="190" cy="212" r="10" fill="#2c3e50" stroke="#182230" stroke-width="4"/>
+    <circle cx="190" cy="232" r="7"  fill="#e63946" stroke="#182230" stroke-width="3"/>
+
+    <!-- Festive Lights across Storefront Awning -->
+    <g stroke="#182230" stroke-width="3">
+      <circle cx="72"  cy="178" r="8" fill="#ff4252"/>
+      <circle cx="118" cy="178" r="8" fill="#ffd43b"/>
+      <circle cx="166" cy="178" r="8" fill="#38d969"/>
+      <circle cx="214" cy="178" r="8" fill="#4cc3ff"/>
+      <circle cx="262" cy="178" r="8" fill="#ff4252"/>
+      <circle cx="308" cy="178" r="8" fill="#ffd43b"/>
+    </g>
+  </g>
+</svg>

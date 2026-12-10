@@ -1,0 +1,32 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420">
+  <defs>
+    <filter id="stSnow" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="expanded"/>
+      <feFlood flood-color="#ffffff" result="white"/>
+      <feComposite in="white" in2="expanded" operator="in" result="whiteBorder"/>
+      <feDropShadow in="whiteBorder" dx="0" dy="6" stdDeviation="4" flood-color="#142238" flood-opacity="0.25" result="shadowedBorder"/>
+      <feMerge>
+        <feMergeNode in="shadowedBorder"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#stSnow)">    <ellipse cx="210" cy="366" rx="146" ry="30" fill="#69ccf5" stroke="#182230" stroke-width="5.5"/>
+        <g transform="translate(322, 336) rotate(32) scale(0.82)">
+      <ellipse cx="0" cy="24" rx="58" ry="13" fill="#232c3d" stroke="#182230" stroke-width="6"/>
+      <rect x="-38" y="-34" width="76" height="58" rx="8" fill="#2b364a" stroke="#182230" stroke-width="6"/>
+      <rect x="-38" y="6" width="76" height="16" fill="#e63946" stroke="#182230" stroke-width="4.5"/>
+    </g>
+    <ellipse cx="210" cy="326" rx="86" ry="54" fill="#ffffff" stroke="#182230" stroke-width="6.5"/>
+    <ellipse cx="210" cy="252" rx="64" ry="46" fill="#ffffff" stroke="#182230" stroke-width="6.5"/>
+    <circle cx="210" cy="258" r="8" fill="#182230"/>
+    <circle cx="210" cy="282" r="8" fill="#182230"/>
+    <g transform="translate(0, 14)">    <g>
+      <path d="M158,186 Q210,206 262,186 L256,214 Q210,232 164,214 Z" fill="#e63946" stroke="#182230" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M228,202 L244,264 L214,268 L206,208 Z" fill="#e63946" stroke="#182230" stroke-width="6" stroke-linejoin="round"/>
+      <line x1="212" y1="230" x2="238" y2="226" stroke="#2ea44f" stroke-width="8"/>
+      <line x1="214" y1="248" x2="241" y2="244" stroke="#ffd43b" stroke-width="6"/>
+    </g></g>
+    <ellipse cx="210" cy="170" rx="52" ry="46" fill="#ffffff" stroke="#182230" stroke-width="6.5"/>
+    <ellipse cx='188' cy='164' rx='7' ry='11' fill='#182230'/><ellipse cx='230' cy='164' rx='7' ry='11' fill='#182230'/><circle cx='186' cy='160' r='2.5' fill='#fff'/><circle cx='228' cy='160' r='2.5' fill='#fff'/><path d='M188,200 Q209,196 230,202' fill='none' stroke='#182230' stroke-width='6' stroke-linecap='round'/><polygon points='210,176 264,184 210,192' fill='#ff7b29' stroke='#182230' stroke-width='5' stroke-linejoin='round'/><path d='M254,148 Q264,164 254,172 Q244,164 254,148 Z' fill='#69ccf5' stroke='#182230' stroke-width='3.5'/>  </g>
+</svg>

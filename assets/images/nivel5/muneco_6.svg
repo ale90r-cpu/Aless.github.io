@@ -1,0 +1,33 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" width="420" height="420">
+  <defs>
+    <filter id="stSnow" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="10" result="expanded"/>
+      <feFlood flood-color="#ffffff" result="white"/>
+      <feComposite in="white" in2="expanded" operator="in" result="whiteBorder"/>
+      <feDropShadow in="whiteBorder" dx="0" dy="6" stdDeviation="4" flood-color="#142238" flood-opacity="0.25" result="shadowedBorder"/>
+      <feMerge>
+        <feMergeNode in="shadowedBorder"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#stSnow)">    <ellipse cx="210" cy="354" rx="188" ry="42" fill="#4cc3ff" stroke="#182230" stroke-width="6.5"/>
+    <ellipse cx="190" cy="346" rx="120" ry="20" fill="#7be0ff" opacity="0.6"/>
+    <!-- Floating Twig -->
+    <line x1="88" y1="360" x2="142" y2="338" stroke="#182230" stroke-width="10" stroke-linecap="round"/>
+    <line x1="88" y1="360" x2="142" y2="338" stroke="#8b522c" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Floating Scarf -->
+    <path d="M68,342 Q104,328 140,344 L132,362 Q100,352 64,360 Z" fill="#e63946" stroke="#182230" stroke-width="5"/>
+    <!-- Floating Coal Eyes & Buttons -->
+    <circle cx="176" cy="346" r="8" fill="#182230"/>
+    <circle cx="204" cy="364" r="8" fill="#182230"/>
+    <circle cx="242" cy="342" r="7" fill="#182230"/>
+    <!-- Floating Carrot Nose -->
+    <polygon points="205,342 256,358 202,356" fill="#ff7b29" stroke="#182230" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Floating Top Hat -->
+    <g transform="translate(298, 326) rotate(22) scale(0.86)">
+      <ellipse cx="0" cy="24" rx="58" ry="13" fill="#232c3d" stroke="#182230" stroke-width="6"/>
+      <rect x="-38" y="-34" width="76" height="58" rx="8" fill="#2b364a" stroke="#182230" stroke-width="6"/>
+      <rect x="-38" y="6" width="76" height="16" fill="#e63946" stroke="#182230" stroke-width="4.5"/>
+    </g>  </g>
+</svg>
